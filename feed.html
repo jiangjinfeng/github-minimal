@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 极简版</title>
+<style>
+  :root {
+    /* 江老师的实验室令牌表 v2.0 · 规范见 ~/.agents/skills/lab-skin */
+    --bg: #ffffff;
+    --warm: #faf8f4;
+    --warm2: #f2eee6;
+    --card: #ffffff;
+    --ink: #172554;
+    --ink2: #475569;
+    --muted: #64748b;
+    --line: #eae4d9;
+    --line-soft: #ece7dd;
+    --cobalt: #1d4ed8;
+    --cobalt-soft: #eff6ff;
+    --amber: #f59e0b;
+    --txt: #172554;
+    --txt-2: #475569;
+    --txt-3: #64748b;
+    --hair: rgba(23,37,84,.14);
+    --ease: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --radius: 16px;
+    --accent: #1d4ed8;
+    --accent-ink: #ffffff;
+    --surface2: #f2eee6;
+    --road-edge: #d9d2c3;
+    --gold: #f59e0b;
+    --paper2: #f2eee6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    display: flex;
+    background: var(--bg);
+    color: var(--txt);
+    font: 15px/1.6 "Yuanti SC", "STYuanti", "YouYuan", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: rgba(29,78,216,.14); }
+
+  /* ---- 左侧固定导航（7A-2 零黑框体系 · 暖宣纸） ---- */
+  .side {
+    flex: 0 0 236px;
+    position: sticky; top: 0; height: 100vh;
+    background: var(--warm);
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    padding: 24px 18px 20px;
+    overflow-y: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brandname { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: .3px; }
+  .brandname em { font-style: normal; color: var(--cobalt); }
+  .stroke {
+    width: 26px; height: 26px; flex: 0 0 auto;
+    background: linear-gradient(160deg, #3b82f6, var(--cobalt));
+    border-radius: 8px 14px 10px 16px;
+    transform: rotate(-8deg);
+  }
+  .sidesub { margin: 8px 0 0 36px; font-size: 12px; color: var(--muted); }
+  .l1 { display: flex; flex-direction: column; gap: 4px; margin-top: 26px; }
+  .l1 .chip {
+    display: block; width: 100%; text-align: left;
+    padding: 9px 14px; border-radius: 10px; border: none;
+    background: transparent; color: var(--ink);
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    cursor: pointer;
+    transition: all .15s var(--ease);
+  }
+  .l1 .chip:hover { background: var(--warm2); }
+  .l1 .chip.on {
+    background: var(--cobalt); color: #fff;
+    box-shadow: 0 2px 8px rgba(29,78,216,.22);
+  }
+  .sidefoot {
+    margin-top: auto; padding-top: 18px;
+    font-size: 11.5px; line-height: 1.7; color: var(--muted);
+  }
+  .sidefoot span { color: var(--ink2); }
+
+  /* ---- 右侧纯白专注画布 ---- */
+  .canvas { flex: 1; min-width: 0; background: var(--bg); min-height: 100vh; }
+  .canvashead {
+    max-width: 820px; margin: 0 auto;
+    padding: 24px 36px 0;
+    display: flex; justify-content: flex-end;
+  }
+  .canvasmeta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---- 卡片流：暖纸卡片自然面差，零粗框零重阴影（铁律 1/8B） ---- */
+  main#feed {
+    max-width: 820px; margin: 0 auto;
+    padding: 6px 36px 40px;
+  }
+  .card {
+    background: var(--warm);
+    border: 1.5px solid #ddd3c3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 26px;
+    scroll-margin-top: 24px;
+    transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    outline: none;
+  }
+  .card:hover { border-color: #c9bda8; }
+  .card.active { border-color: #dbe3f2; box-shadow: inset 3px 0 0 var(--cobalt); }
+
+  .head { padding: 16px 18px 12px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .repo {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px; color: var(--txt-2);
+  }
+  .repo b { color: var(--txt); font-weight: 600; }
+  .lang { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--txt-3); }
+  .lang i { width: 9px; height: 9px; border-radius: 50%; background: #888; flex: 0 0 auto; }
+  .mside {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12.5px; color: var(--txt-2); font-weight: 700;
+  }
+  .mside .star { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 700; }
+  .mside .star svg { color: var(--gold); }
+  .license { padding: 1px 8px; border: 2px solid var(--road-edge); border-radius: 8px; font-size: 12px; background: var(--surface2); }
+  .ctag {
+    padding: 2px 10px; border-radius: 999px;
+    background: var(--cobalt-soft); border: 2px solid #bfdbfe;
+    color: var(--cobalt); font-size: 11.5px; font-weight: 700;
+  }
+
+  .title { margin-top: 6px; font-size: 19px; font-weight: 800; line-height: 1.45; letter-spacing: .2px; color: var(--ink); }
+  .title.clickable { cursor: pointer; }
+  .title.clickable:hover { color: var(--cobalt); }
+  .envbar {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 10px; padding: 6px 15px;
+    background: var(--surface2); border: 2.5px dashed var(--road-edge);
+    border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--ink);
+  }
+  .envbar b { color: var(--cobalt); font-size: 13.5px; font-weight: 800; }
+  .duo {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px 12px; padding: 2px 16px 16px; align-items: stretch;
+  }
+  .extag {
+    margin-left: auto; padding: 1px 9px; border-radius: 999px;
+    background: var(--warm2); color: var(--ink2); font-size: 11px; font-weight: 700;
+  }
+  .blk {
+    background: #ffffff; border: 1px solid var(--line-soft); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .blk-in { background: var(--paper2); }
+  .blk-out { background: var(--card); }
+  .blkhead {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px 6px;
+  }
+  .blkhead b { color: var(--cobalt); font-size: 12.5px; font-weight: 800; }
+  .blkhead .sub { color: var(--muted); font-size: 11.5px; }
+  .blk-in .input {
+    flex: 1; display: flex; align-items: center;
+    margin: 6px 10px 10px; padding: 10px 14px;
+    background: var(--ink); border-radius: 10px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 16px; line-height: 1.75; color: #dbeafe;
+    word-break: break-word;
+  }
+  .blk-in .input::before { content: "❯ "; color: #93c5fd; font-weight: 700; }
+  .blk-out .media { margin-top: 4px; }
+  .blk-out .output {
+    padding: 8px 12px 10px; font-size: 12.5px; line-height: 1.5; color: var(--ink2);
+    border-top: 2.5px dashed var(--road-edge); margin-top: auto; font-weight: 600;
+  }
+
+  /* ---- 媒体 ---- */
+  .media {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background:
+      linear-gradient(100deg, #eef2f7 40%, #f8fafc 50%, #eef2f7 60%) #eef2f7;
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .media.loaded { animation: none; background: var(--paper2); }
+  .media img, .media video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  /* 无图兜底：按仓库名生成暖色渐变 + 首字母大字 */
+  .media.fallback { animation: none; display: flex; }
+  .fallback .big {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; font-weight: 800; color: rgba(23,37,84,.14);
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .fallback .tag {
+    position: absolute; left: 18px; bottom: 14px;
+    font-size: 13px; color: rgba(23,37,84,.5); font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  /* 视频/嵌入播放按钮 */
+  .playbtn {
+    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px;
+    border-radius: 50%; cursor: pointer;
+    background: var(--card); border: 3.5px solid var(--ink);
+    box-shadow: 0 4px 0 var(--hair);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s var(--ease), box-shadow .15s var(--ease);
+  }
+  .playbtn:hover { transform: scale(1.08); }
+  .playbtn:active { transform: scale(.96); box-shadow: 0 1px 0 var(--hair); }
+  .blk-out .media img { cursor: zoom-in; }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 30;
+    background: rgba(9,14,35,.88);
+    display: none; align-items: center; justify-content: center;
+    cursor: zoom-out; padding: 30px;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img {
+    max-width: 94vw; max-height: 92vh;
+    border-radius: 10px; background: #fff;
+    box-shadow: 0 10px 0 rgba(9,14,35,.35);
+  }
+  .playbtn svg { margin-left: 4px; }
+  .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ---- 元信息 + 操作 ---- */
+  .actions { display: flex; align-items: center; gap: 10px; padding: 2px 16px 16px; }
+  .btn {
+    padding: 7px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; border: none; background: var(--warm2);
+    color: var(--ink); transition: all .15s var(--ease); font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.03); transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn.primary {
+    background: var(--cobalt); color: #fff;
+    box-shadow: 0 2px 8px rgba(29,78,216,.22);
+  }
+  .btn.primary:hover { box-shadow: 0 4px 12px rgba(29,78,216,.28); }
+  .keys { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .keys kbd {
+    display: inline-block; min-width: 18px; text-align: center;
+    padding: 1px 5px; border: 1px solid var(--line); border-radius: 6px;
+    font-family: inherit; font-size: 11px; color: var(--ink2);
+    background: #fff; margin: 0 2px;
+  }
+
+  .empty { text-align: center; color: var(--txt-3); padding: 80px 0; font-size: 14px; }
+  footer {
+    max-width: 820px; margin: 0 auto;
+    padding: 0 36px 10px; font-size: 12px; color: var(--muted);
+  }
+  .brandfoot {
+    max-width: 820px; margin: 6px auto 0;
+    padding: 14px 36px 34px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 12px; color: var(--txt-3);
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 36px; transform: translate(-50%, 20px);
+    background: var(--card); color: var(--ink); border: 1px solid var(--line);
+    box-shadow: 0 4px 16px rgba(23,37,84,.16);
+    padding: 10px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: all .25s var(--ease); z-index: 40;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    body { display: block; }
+    .side {
+      position: sticky; top: 0; z-index: 10; height: auto;
+      width: auto; flex-direction: row; align-items: center;
+      padding: 10px 16px; gap: 14px; overflow: visible;
+      border-right: none; border-bottom: 1px solid var(--line);
+    }
+    .brandname { font-size: 15px; white-space: nowrap; }
+    .sidesub { display: none; }
+    .l1 { flex-direction: row; overflow-x: auto; margin: 0 0 0 auto; gap: 6px; scrollbar-width: none; }
+    .l1 .chip { white-space: nowrap; padding: 6px 12px; font-size: 13px; }
+    .sidefoot { display: none; }
+    .canvashead { padding: 14px 16px 0; }
+    main#feed { padding: 4px 16px 30px; }
+    footer, .brandfoot { padding-left: 16px; padding-right: 16px; }
+    .keys { display: none; }
+    .title { font-size: 17px; }
+    .duo { grid-template-columns: 1fr; }
+    .mside { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="brand">
+    <span class="stroke" aria-hidden="true"></span>
+    <div class="brandname">GitHub <em>极简版</em></div>
+  </div>
+  <div class="sidesub">每天一批新项目 · 看过不再推</div>
+  <nav class="l1" id="chips"></nav>
+  <div class="sidefoot">江老师的实验室<br><span>不讲原理，只教做事<br>GitHub @jiangjinfeng</span></div>
+</aside>
+
+<div class="canvas">
+  <header class="canvashead"><span id="feedmeta"></span></header>
+  <main id="feed"></main>
+  <footer id="foot"></footer>
+  <div class="brandfoot">江老师的实验室 · 不讲原理，只教做事 · GitHub @jiangjinfeng</div>
+</div>
+<div class="lightbox" id="lightbox"><img alt="效果大图"></div>
+<div class="toast" id="toast"></div>
+
+<script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>');</script>
+<script>
+(() => {
+  const feed = document.getElementById("feed");
+  const chipsEl = document.getElementById("chips");
+  const toastEl = document.getElementById("toast");
+  const repos = (window.DATA && window.DATA.repos) || [];
+
+  const CATS = {
+    app: "软件工具", agent: "AI Agent", model: "AI 模型",
+    os: "操作系统", game: "游戏", learn: "学习", sec: "安全",
+  };
+  const CAT_ORDER = ["app", "agent", "model", "os", "game", "learn", "sec"];
+
+  // ---- 小工具 ----
+  const fmtStars = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
+  const fmtAgo = d => {
+    if (!d) return "";
+    const days = Math.max(0, Math.round((Date.now() - new Date(d)) / 864e5));
+    return days === 0 ? "今天更新" : days === 1 ? "昨天更新" : `${days} 天前更新`;
+  };
+  const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+  const esc = s => {
+    const d = document.createElement("div");
+    d.textContent = s ?? "";
+    return d.innerHTML.replace(/"/g, "&quot;");
+  };
+
+  let toastTimer;
+  const toast = msg => {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  };
+
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    toast("已复制 → 粘给你的 Agent");
+  };
+
+  const agentCard = r => `帮我体验这个开源项目：
+仓库：${r.url}
+1) 先读 README，用三句话告诉我它是干啥的、怎么用
+2) clone 到 ~/playground/try/${r.name}，装依赖跑起来
+3) 演示核心功能给我看；跑不起来就告诉我卡在哪、值不值得继续`;
+
+  // ---- 媒体渲染 ----
+  function mediaHTML(r, imgOverride, rawOk) {
+    // 产出图只用「和输入配对的那张」；没配对图时视频/嵌入演示可放（动态即产出），静态横幅不放
+    if (imgOverride) {
+      return `<img loading="lazy" data-fb src="${esc(imgOverride)}" alt="">`;
+    }
+    const m = r.media;
+    if (m && m.type === "video") {
+      return `<video muted loop playsinline preload="metadata" data-fb src="${esc(m.src)}"></video>`;
+    }
+    if (m && (m.type === "youtube" || m.type === "bilibili")) {
+      const thumb = m.type === "youtube" ? `https://i.ytimg.com/vi/${esc(m.src)}/hqdefault.jpg` : null;
+      return `<img loading="lazy" ${thumb ? `src="${thumb}"` : ""} alt="">
+        <button class="playbtn" aria-label="播放演示">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#1d4ed8"><path d="M6 4l14 8-14 8z"/></svg>
+        </button>`;
+    }
+    // 例子还没整理的新仓库：直接放演示图（不带任何输入声明，不冒充配对产出）
+    if (rawOk && m && m.type === "image") {
+      return `<img loading="lazy" data-fb src="${esc(m.src)}" alt="">`;
+    }
+    return fallbackHTML(r);
+  }
+
+  function fallbackHTML(r) {
+    const h = hue(r.full_name);
+    return `<div class="media fallback loaded" style="background:linear-gradient(135deg,hsl(${h},50%,94%),hsl(${(h + 60) % 360},50%,90%))">
+      <div class="big">${esc(r.name[0].toUpperCase())}</div>
+      <div class="tag">${esc(r.full_name)}</div>
+    </div>`;
+  }
+
+  function mountEmbed(el, media) {
+    const src = media.type === "youtube"
+      ? `https://www.youtube-nocookie.com/embed/${media.src}?autoplay=1&mute=1&loop=1&rel=0`
+      : media.type === "bilibili"
+        ? (media.src.startsWith("BV")
+          ? `https://player.bilibili.com/player.html?bvid=${media.src}&autoplay=1&mute=1&high_quality=1`
+          : `https://player.bilibili.com/player.html?aid=${media.src.slice(2)}&autoplay=1&mute=1&high_quality=1`)
+      : "";
+    const iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+    el.querySelector(".playbtn").remove();
+    el.querySelector("img")?.remove();
+    el.appendChild(iframe);
+    el.classList.add("loaded");
+  }
+
+  // ---- 卡片渲染 ----
+  let activeIdx = -1;
+  let kbMode = false;  // 蓝边只在你用键盘刷的时候出现，纯鼠标滚动不打扰
+
+  function render() {
+    feed.innerHTML = repos.map((r, i) => {
+      const title = r.title_zh || r.desc || r.name;
+      const cap = r.cap || {};
+      // 结构：名称 + 简介 → 例子组（每组左输入/右产出，支持多例子）→ 操作行
+      const exs = (cap.examples && cap.examples.length)
+        ? cap.examples
+        : ((cap.input || cap.output || cap.img) ? [cap] : []);
+      const multi = exs.length > 1;
+      const pair = (ex, k) => {
+        const tag = multi ? `<span class="extag">例 ${k + 1}</span>` : "";
+        const hasVisual = Boolean(ex.img || (k === 0 && r.media && r.media.type !== "image"));
+        const inCell = `
+          <section class="blk blk-in">
+            <div class="blkhead"><b>输入</b><span class="sub">怎么给它</span>${tag}</div>
+            ${ex.input ? `<div class="input">${esc(ex.input)}</div>` : ""}
+          </section>`;
+        const outCell = `
+          <section class="blk blk-out">
+            <div class="blkhead"><b>产出</b><span class="sub">实际效果</span></div>
+            ${hasVisual ? `<div class="media" data-mtype="${ex.img ? "paired" : r.media.type}">${mediaHTML(r, ex.img)}</div>` : ""}
+            ${ex.output ? `<div class="output">${esc(ex.output)}</div>` : ""}
+          </section>`;
+        return inCell + outCell;
+      };
+      // 例子整理中的新仓库：先展示演示图（不带输入声明），补完例子自动长成完整卡
+      const duoInner = exs.length
+        ? exs.map(pair).join("")
+        : (r.media ? `
+          <section class="blk blk-out">
+            <div class="blkhead"><b>产出</b><span class="sub">实际效果（例子整理中）</span></div>
+            <div class="media" data-mtype="${r.media.type}">${mediaHTML(r, null, true)}</div>
+          </section>` : "");
+      return `<article class="card" tabindex="0" data-idx="${i}" data-lang="${esc(r.lang)}" data-cat="${esc((r.cap || {}).cat || "")}">
+        <div class="head">
+          <div class="eyebrow">
+            <span class="repo">${esc(r.full_name.split("/")[0])}/<b>${esc(r.name)}</b></span>
+            ${(r.cap || {}).cat ? `<span class="ctag">${esc(CATS[(r.cap || {}).cat] || (r.cap || {}).cat)}</span>` : ""}
+            <span class="mside">
+              <span class="star"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>${fmtStars(r.stars)}</span>
+              ${r.license ? `<span class="license">${esc(r.license)}</span>` : ""}
+              <span>${fmtAgo(r.pushed_at)}</span>
+            </span>
+          </div>
+          <h2 class="title ${r.url ? "clickable" : ""}" data-open="${esc(r.url)}">${esc(title)}</h2>
+          ${cap.env ? `<div class="envbar"><b>环境</b><span>${esc(cap.env)}</span></div>` : ""}
+        </div>
+        <div class="duo">
+          ${duoInner}
+        </div>
+        <div class="actions">
+          <button class="btn" data-open="${esc(r.url)}">打开仓库 ↗</button>
+          <button class="btn primary" data-copy="${i}">复制给 Agent</button>
+          <span class="keys"><kbd>↵</kbd> 开仓库 <kbd>C</kbd> 复制 <kbd>J</kbd><kbd>K</kbd> 切换</span>
+        </div>
+      </article>`;
+    }).join("");
+
+    // 图片：加载完去骨架屏；加载失败（含视频元素出错）换无图兜底版式
+    feed.querySelectorAll(".media img").forEach(img =>
+      img.addEventListener("load", () => img.closest(".media").classList.add("loaded")));
+    feed.querySelectorAll(".media [data-fb]").forEach(el =>
+      el.addEventListener("error", () => {
+        const r = repos[+el.closest(".card").dataset.idx];
+        el.closest(".media").outerHTML = fallbackHTML(r);
+      }));
+
+    feed.querySelectorAll("[data-open]").forEach(el =>
+      el.addEventListener("click", () => window.open(el.dataset.open, "_blank")));
+    feed.querySelectorAll("[data-copy]").forEach(el =>
+      el.addEventListener("click", () => copy(agentCard(repos[+el.dataset.copy]))));
+
+    // 视频元素：进视口播、出视口停（全程静音）
+    const vidObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) { v.play().catch(() => {}); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.4 });
+    feed.querySelectorAll("video").forEach(v => vidObserver.observe(v));
+
+    // 产出图点击放大（灯箱），Esc 或点击空白关闭
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = lightbox.querySelector("img");
+    feed.querySelectorAll(".blk-out .media img").forEach(img => {
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lightbox.classList.add("show");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("show"));
+
+    // 嵌入视频：点播放按钮再挂 iframe
+    feed.querySelectorAll(".playbtn").forEach(btn =>
+      btn.addEventListener("click", () => {
+        const mEl = btn.closest(".media");
+        const r = repos[+mEl.closest(".card").dataset.idx];
+        mountEmbed(mEl, r.media);
+      }));
+
+    buildChips();
+    updateMeta();
+    trackActive();
+  }
+
+  // ---- 筛选 ----
+  let filter = "";
+  function applyFilter() {
+    let shown = 0;
+    feed.querySelectorAll(".card").forEach(c => {
+      const show = !filter || c.dataset.cat === filter;
+      c.style.display = show ? "" : "none";
+      if (show) shown++;
+    });
+    if (!shown) {
+      toast("这个筛选下没有卡片");
+    }
+  }
+
+  function buildChips() {
+    const present = [...new Set(repos.map(r => (r.cap || {}).cat).filter(Boolean))];
+    const defs = [{ label: "全部", key: "all" },
+      ...CAT_ORDER.filter(k => present.includes(k)).map(k => ({ label: CATS[k], key: k }))];
+
+    chipsEl.innerHTML = defs.map(d => `<button class="chip${d.key === "all" ? " on" : ""}" data-k="${esc(d.key)}">${esc(d.label)}</button>`).join("");
+    chipsEl.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
+      filter = chip.dataset.k === "all" ? "" : chip.dataset.k;
+      chipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === chip));
+      applyFilter();
+    }));
+  }
+
+  function updateMeta() {
+    const d = window.DATA || {};
+    document.getElementById("feedmeta").textContent =
+      `${repos.length} 个项目 · ${d.generated_at || ""}`;
+    document.getElementById("foot").textContent =
+      `数据源：GitHub search API（${d.query || ""}）· 生成于 ${d.generated_at || ""} · 刷新数据：python3 ingest.py`;
+  }
+
+  // ---- 当前卡片跟踪 + 键盘 ----
+  let ticking = false;
+  function trackActive() {
+    const cards = [...feed.querySelectorAll(".card")].filter(c => c.style.display !== "none");
+    const mid = window.innerHeight * 0.4;
+    let cur = cards[0];
+    for (const c of cards) {
+      const rect = c.getBoundingClientRect();
+      if (rect.top <= mid) cur = c; else break;
+    }
+    if (cur && +cur.dataset.idx !== activeIdx) {
+      activeIdx = +cur.dataset.idx;
+      if (kbMode) cards.forEach(c => c.classList.toggle("active", c === cur));
+    }
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) { requestAnimationFrame(() => { trackActive(); ticking = false; }); ticking = true; }
+  }, { passive: true });
+
+  function goto(dir) {
+    kbMode = true;
+    const cards = [...feed.querySelectorAll(".card")].filter(c => c.style.display !== "none");
+    if (!cards.length) return;
+    let pos = cards.findIndex(c => +c.dataset.idx === activeIdx);
+    pos = Math.min(cards.length - 1, Math.max(0, pos + dir));
+    const target = cards[pos === -1 ? 0 : pos];
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    activeIdx = +target.dataset.idx;
+    cards.forEach(c => c.classList.toggle("active", +c.dataset.idx === activeIdx));
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    if (e.key === "j" || e.key === "ArrowDown") { e.preventDefault(); goto(1); }
+    else if (e.key === "k" || e.key === "ArrowUp") { e.preventDefault(); goto(-1); }
+    else if (e.key === "Enter") {
+      const r = repos[activeIdx];
+      if (r) window.open(r.url, "_blank");
+    } else if (e.key === "c" || e.key === "C") {
+      const r = repos[activeIdx];
+      if (r) copy(agentCard(r));
+    } else if (e.key === "Escape") {
+      document.getElementById("lightbox").classList.remove("show");
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

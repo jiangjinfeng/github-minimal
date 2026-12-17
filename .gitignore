@@ -1,0 +1,11 @@
+# 每日生成的数据（他人/他机各自重新采集）
+data.js
+img/
+
+# 个人浏览状态（隐私）
+seen.json
+nomedia.json
+media_cache.json
+
+# 系统
+.DS_Store
