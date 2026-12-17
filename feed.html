@@ -81,13 +81,6 @@
     background: var(--cobalt); color: #fff;
     box-shadow: 0 2px 8px rgba(29,78,216,.22);
   }
-  .extlink { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .extlink a {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: var(--fs-meta); font-weight: 700; color: var(--ink2); text-decoration: none;
-  }
-  .extlink a:hover { color: var(--cobalt); }
-  .extlink svg { flex: 0 0 auto; }
   .sidefoot {
     margin-top: auto; padding-top: 14px;
     border-top: 1px solid var(--line);
@@ -107,14 +100,6 @@
   .pagehead h1 { font-size: var(--fs-title); font-weight: 800; color: var(--ink); letter-spacing: .3px; }
   .pagehead .sub { margin-top: 6px; font-size: var(--fs-body); color: var(--ink2); }
   .headside { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .rsslink {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: var(--r-md);
-    background: var(--surface2); color: var(--ink2);
-    font-size: var(--fs-meta); font-weight: 700; text-decoration: none;
-    transition: all .15s var(--ease);
-  }
-  .rsslink:hover { color: var(--cobalt); }
   .feedmeta { font-size: var(--fs-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* ---- 卡片流：冷雪灰分组卡 + 藏青淡墨细线（B3/8B） ---- */
@@ -341,12 +326,6 @@
   </div>
   <div class="grouplabel">分类</div>
   <nav class="l1" id="chips"></nav>
-  <div class="extlink">
-    <a href="digest/feed.xml" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>
-      RSS 订阅
-    </a>
-  </div>
   <div class="sidefoot">江老师的实验室<br><span>不讲原理，只教做事<br>GitHub @jiangjinfeng</span></div>
 </aside>
 
@@ -357,10 +336,6 @@
       <div class="sub">每天一批新项目 · 看过不再推 · 10 秒看懂一个</div>
     </div>
     <div class="headside">
-      <a class="rsslink" href="digest/feed.xml" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>
-        RSS 订阅
-      </a>
       <div class="feedmeta" id="feedmeta"></div>
     </div>
   </header>
