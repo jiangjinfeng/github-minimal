@@ -23,6 +23,7 @@ SEEN = "seen.json"         # 喂过的仓库：永不再推（用户已浏览）
 NOMEDIA = "nomedia.json"   # 确认无演示媒体的仓库：跳过且不再拉 README
 MCACHE = "media_cache.json"  # README 拉取失败时沿用上次的演示媒体
 BLOCKED = "blocked.json"   # 屏蔽名单：渗透/越狱等攻击性工具，永不收录
+WATCH = "watchlist.json"   # 盯人名单（follow-builders 模式）：这些作者的新仓库优先入池
 PER_PAGE = 30        # feed 里放多少个仓库
 CANDIDATES = 100     # 候选池大小：按 star 序只挑有演示媒体的，凑满 PER_PAGE 为止
 DAYS = 30            # 「新星」窗口：最近 N 天创建
@@ -207,6 +208,7 @@ def main():
     seen = set(load_list(SEEN))
     nomedia = set(load_list(NOMEDIA))
     blocked = set(load_list(BLOCKED))
+    watch = set(load_list(WATCH))
     mcache = load_layer(MCACHE, {})
     mode = "token" if token else "匿名（限流 60 次/小时，够跑一次）"
     print(f"认证：{mode} · 中文标题库：{len(zh_map)} 条 · 能力卡库：{len(cap_map)} 条 · "
@@ -219,6 +221,23 @@ def main():
     res = api(url, token)
     items = res.get("items", [])
     print(f"搜索「{q}」→ 候选 {len(items)} 个仓库（排除已喂过/无图后逐个处理）")
+
+    # 盯人采集源（follow-builders 模式）：watchlist 作者的新仓库优先入池，
+    # star 门槛放宽到 10（人就是背书），排在星榜候选之前
+    watch_hits = []
+    for user in sorted(watch):
+        try:
+            watch_hits.extend(api(
+                f"https://api.github.com/users/{user}/repos?sort=created&direction=desc&per_page=8",
+                token))
+        except Exception:
+            pass
+    watch_hits = [it for it in watch_hits
+                  if (it.get("created_at") or "")[:10] >= since
+                  and not it.get("fork") and it.get("stargazers_count", 0) >= 10]
+    known = {it["full_name"] for it in items}
+    items = watch_hits + [it for it in items if it["full_name"] not in known]
+    print(f"盯人名单 {len(watch)} 位作者 → 新仓库 {len(watch_hits)} 个，已并入候选头部")
 
     repos = []
     skipped = 0
