@@ -23,11 +23,11 @@ SEEN = "seen.json"         # 喂过的仓库：永不再推（用户已浏览）
 NOMEDIA = "nomedia.json"   # 确认无演示媒体的仓库：跳过且不再拉 README
 MCACHE = "media_cache.json"  # README 拉取失败时沿用上次的演示媒体
 BLOCKED = "blocked.json"   # 屏蔽名单：渗透/越狱等攻击性工具，永不收录
-WATCH = "watchlist.json"   # 盯人名单（follow-builders 模式）：这些作者的新仓库优先入池
+STARLOG = "starlog.json"   # 每日 star 快照：用两天差值算趋势（star 增速）
 PER_PAGE = 30        # feed 里放多少个仓库
-CANDIDATES = 100     # 候选池大小：按 star 序只挑有演示媒体的，凑满 PER_PAGE 为止
-DAYS = 30            # 「新星」窗口：最近 N 天创建
-MIN_STARS = 20       # 至少这么多 star 才算冒头
+CANDIDATES = 100     # 候选池大小：按趋势/star 序只挑有演示媒体的，凑满 PER_PAGE 为止
+DAYS = 30            # 「新」窗口：最近 N 天创建
+MIN_STARS = 100      # 热度门槛：star 超过 100（用户口径）
 UA = "newgithub-feed/0.1"
 
 
@@ -208,36 +208,34 @@ def main():
     seen = set(load_list(SEEN))
     nomedia = set(load_list(NOMEDIA))
     blocked = set(load_list(BLOCKED))
-    watch = set(load_list(WATCH))
+    starlog = load_layer(STARLOG, {})
     mcache = load_layer(MCACHE, {})
     mode = "token" if token else "匿名（限流 60 次/小时，够跑一次）"
     print(f"认证：{mode} · 中文标题库：{len(zh_map)} 条 · 能力卡库：{len(cap_map)} 条 · "
           f"已喂过 {len(seen)} · 无图黑名单 {len(nomedia)}")
 
     since = (date.today() - timedelta(days=DAYS)).isoformat()
-    q = f"created:>{since} stars:>={MIN_STARS}"
+    today_iso = date.today().isoformat()
+    q = f"created:>{since} stars:>{MIN_STARS}"
     url = (f"https://api.github.com/search/repositories?q={urllib.parse.quote(q)}"
            f"&sort=stars&order=desc&per_page={CANDIDATES}")
     res = api(url, token)
     items = res.get("items", [])
-    print(f"搜索「{q}」→ 候选 {len(items)} 个仓库（排除已喂过/无图后逐个处理）")
 
-    # 盯人采集源（follow-builders 模式）：watchlist 作者的新仓库优先入池，
-    # star 门槛放宽到 10（人就是背书），排在星榜候选之前
-    watch_hits = []
-    for user in sorted(watch):
-        try:
-            watch_hits.extend(api(
-                f"https://api.github.com/users/{user}/repos?sort=created&direction=desc&per_page=8",
-                token))
-        except Exception:
-            pass
-    watch_hits = [it for it in watch_hits
-                  if (it.get("created_at") or "")[:10] >= since
-                  and not it.get("fork") and it.get("stargazers_count", 0) >= 10]
-    known = {it["full_name"] for it in items}
-    items = watch_hits + [it for it in items if it["full_name"] not in known]
-    print(f"盯人名单 {len(watch)} 位作者 → 新仓库 {len(watch_hits)} 个，已并入候选头部")
+    # 趋势打分：相对上次快照的「日增 star」；有增速的趋势盘排最前，新面孔按绝对 star 排
+    for it in items:
+        full = it["full_name"]
+        stars = it.get("stargazers_count", 0)
+        prev = starlog.get(full)
+        gain_per_day = 0.0
+        if prev and prev.get("date") and prev["date"] < today_iso:
+            days = max(1, (date.fromisoformat(today_iso) - date.fromisoformat(prev["date"])).days)
+            gain_per_day = max(0, stars - prev.get("stars", 0)) / days
+        it["_score"] = gain_per_day
+        starlog[full] = {"date": today_iso, "stars": stars}
+    items.sort(key=lambda it: (it["_score"], it.get("stargazers_count", 0)), reverse=True)
+    trending = sum(1 for it in items if it["_score"] > 0)
+    print(f"搜索「{q}」→ 候选 {len(items)} 个，其中 {trending} 个有趋势数据（趋势盘优先）")
 
     repos = []
     skipped = 0
@@ -303,11 +301,15 @@ def main():
         })
         print(f"  ✓ {full} ⭐{it['stargazers_count']} zh={'有' if zh else '缺'} 能力卡={'有' if cap else '缺'} 图x{len(gallery)}")
 
-    # 状态落盘：喂过的不再推、确认无图的不再查、媒体缓存供网络抖动时兜底
+    # 状态落盘：喂过的不再推、确认无图的不再查、媒体缓存供网络抖动时兜底、
+    # star 快照保留 10 天（算趋势用）
     seen.update(fed)
     json.dump(sorted(seen), open(SEEN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(sorted(nomedia), open(NOMEDIA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(mcache, open(MCACHE, "w", encoding="utf-8"), ensure_ascii=False)
+    cutoff = (date.today() - timedelta(days=10)).isoformat()
+    starlog = {k: v for k, v in starlog.items() if v.get("date", "") >= cutoff}
+    json.dump(starlog, open(STARLOG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"\n入 feed {len(repos)} 个，无图跳过 {skipped} 个，已看跳过 {skip_seen} 个，已喂过总数 {len(seen)}")
     missing = sum(1 for r in repos if not r["title_zh"])
     if missing:
