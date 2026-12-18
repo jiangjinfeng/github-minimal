@@ -179,7 +179,7 @@
   .blkhead b { color: var(--cobalt); font-size: var(--fs-meta); font-weight: 800; }
   .blkhead .sub { color: var(--muted); font-size: 11.5px; }
   .blk-in .input {
-    flex: 1; display: flex; align-items: center;
+    flex: 1; display: flex; align-items: flex-start;
     margin: 6px 10px 10px; padding: 10px 14px;
     background: var(--ink); border-radius: 10px;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
@@ -189,8 +189,8 @@
   .blk-in .input::before { content: "❯ "; color: #93c5fd; font-weight: 700; }
   .blk-out .media { margin-top: 4px; }
   .blk-out .output {
-    padding: 8px 12px 10px; font-size: var(--fs-body); line-height: 1.5; color: var(--ink2);
-    border-top: 1px dashed #cbd5e1; margin-top: auto; font-weight: 600;
+    padding: 16px 14px 12px; font-size: var(--fs-body); line-height: 1.6; color: var(--ink2);
+    font-weight: 600;
   }
 
   /* ---- 媒体 ---- */
@@ -393,11 +393,22 @@
     toast("已复制 → 粘给你的 Agent");
   };
 
-  const agentCard = r => `帮我体验这个开源项目：
-仓库：${r.url}
-1) 先读 README，用三句话告诉我它是干啥的、怎么用
-2) clone 到 ~/playground/try/${r.name}，装依赖跑起来
-3) 演示核心功能给我看；跑不起来就告诉我卡在哪、值不值得继续`;
+  const agentCard = r => {
+    const cap = r.cap || {};
+    const ex = (cap.examples && cap.examples[0]) || {};
+    const lines = [
+      `帮我体验这个开源项目：`,
+      `仓库：${r.url}`,
+      `它是：${r.title_zh || "（见 README）"}`,
+      `在什么环境用：${cap.env || "见 README"}`,
+      ex.input ? `已知的可能用法：${ex.input} → ${ex.output || "见 README"}（README 里如有其他典型用法，一并演示）` : null,
+      ``,
+      `1) 先读 README，用三句话告诉我它是干啥的、怎么用`,
+      `2) clone 到 ~/playground/try/${r.name}，装依赖跑起来`,
+      `3) 按上面「可能的用法」实际演示给我看；跑不起来就告诉我卡在哪、值不值得继续`,
+    ].filter(Boolean);
+    return lines.join("\n");
+  };
 
   // ---- 媒体渲染 ----
   function mediaHTML(r, imgOverride, rawOk) {
@@ -472,8 +483,8 @@
         const outCell = `
           <section class="blk blk-out">
             <div class="blkhead"><b>产出</b><span class="sub">实际效果</span></div>
-            ${hasVisual ? `<div class="media" data-mtype="${ex.img ? "paired" : r.media.type}">${mediaHTML(r, ex.img)}</div>` : ""}
             ${ex.output ? `<div class="output">${esc(ex.output)}</div>` : ""}
+            ${hasVisual ? `<div class="media" data-mtype="${ex.img ? "paired" : r.media.type}">${mediaHTML(r, ex.img, true)}</div>` : ""}
           </section>`;
         return inCell + outCell;
       };
