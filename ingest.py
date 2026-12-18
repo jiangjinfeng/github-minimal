@@ -219,8 +219,13 @@ def main():
     q = f"created:>{since} stars:>{MIN_STARS}"
     url = (f"https://api.github.com/search/repositories?q={urllib.parse.quote(q)}"
            f"&sort=stars&order=desc&per_page={CANDIDATES}")
-    res = api(url, token)
-    items = res.get("items", [])
+    items = []
+    for page in range(1, 4):  # 池子被吃穿时翻页捞深处的未喂仓库
+        res = api(url + f"&page={page}", token)
+        page_items = res.get("items", [])
+        items.extend(page_items)
+        if len(page_items) < 100:
+            break
 
     # 趋势打分：相对上次快照的「日增 star」；有增速的趋势盘排最前，新面孔按绝对 star 排
     for it in items:

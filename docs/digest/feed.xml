@@ -5,230 +5,238 @@
 <link>https://jiangjinfeng.github.io/github-minimal/digest/</link>
 <description>热门好用的 GitHub 新项目：解决什么问题、真实效果如何，10 秒判断要不要用。</description>
 <language>zh-CN</language>
-<lastBuildDate>Thu, 17 Dec 2026 09:06:15 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 00:07:39 GMT</lastBuildDate>
 <item>
-<title>贴个网站链接，Codex 拍一条 20 秒发布宣传片</title>
-<link>https://github.com/51bodila/chatgpt-launch-video</link>
-<guid isPermaLink="false">51bodila/chatgpt-launch-video-2026-12-17</guid>
-<description>输入：贴一个网站链接给 Codex ｜ 产出：一条 20 秒带声音的发布宣传片 ｜ 环境：Codex + HyperFrames</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
+<title>🎬 Open-source Higgsfield &amp; LibTV alternative — 200+ viral short drama &amp; motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local &amp; 1/10-cost models. 🌍 Ship 1M-view &amp; $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 &amp; TikTok.</title>
+<link>https://github.com/nexu-io/opentv</link>
+<guid isPermaLink="false">nexu-io/opentv-2026-12-18</guid>
+<description></description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category></category>
 </item>
 <item>
-<title>零基础学量化 + AI 交易战队二合一：44 策略 13 回测全开源</title>
-<link>https://github.com/51bodila/awesome-chatgpt-trading</link>
-<guid isPermaLink="false">51bodila/awesome-chatgpt-trading-2026-12-17</guid>
-<description>输入：选「从零学习」或「AI 战队实盘」路线 ｜ 产出：完整策略库、回测流水线和交易桌面就位 ｜ 环境：Python 3 环境，配 ChatGPT/Codex</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>Grok 版量化学堂：44 策略、100 条提示词、7 个 Agent 组队模拟盘</title>
-<link>https://github.com/51bodila/awesome-grokbot-trading</link>
-<guid isPermaLink="false">51bodila/awesome-grokbot-trading-2026-12-17</guid>
-<description>输入：按学习地图走一遍 ｜ 产出：策略代码、回测和 7 Agent 模拟交易台 ｜ 环境：Python 3，配 Grok</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>学习</category>
-</item>
-<item>
-<title>本地优先的 Markdown 写作应用：Rust 原生，冷静流畅</title>
-<link>https://github.com/DEEIX-AI/plinth</link>
-<guid isPermaLink="false">DEEIX-AI/plinth-2026-12-17</guid>
-<description>输入：打开一个真实文件夹开始写作 ｜ 产出：实时格式化 + ⌘P 万能面板的安静写作台 ｜ 环境：macOS/Win/Linux（Rust 原生应用）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>GitHub Actions 本地跑：失败的步骤修完从断点重跑</title>
-<link>https://github.com/EL4CTEO/greenci</link>
-<guid isPermaLink="false">EL4CTEO/greenci-2026-12-17</guid>
-<description>输入：对着失败的 workflow 跑 greenci ｜ 产出：本地复现，修好后从坏的那一步继续 ｜ 环境：命令行（cargo/npm 安装）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>一句话造出自己的 -anything 工具：Agent 建到自证能用为止</title>
-<link>https://github.com/EL4CTEO/anything-anything</link>
-<guid isPermaLink="false">EL4CTEO/anything-anything-2026-12-17</guid>
-<description>输入：一行话描述你要的工具 ｜ 产出：完整项目：CLI、MCP、技能、CI 全配齐 ｜ 环境：编程 Agent（Claude Code/Codex 等）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>AI Agent</category>
-</item>
-<item>
-<title>给代码库瘦身：删死代码，每删一刀跑一遍你的测试，可回滚</title>
-<link>https://github.com/EL4CTEO/shrink-anything</link>
-<guid isPermaLink="false">EL4CTEO/shrink-anything-2026-12-17</guid>
-<description>输入：指向一个代码库 ｜ 产出：死代码逐刀删除，测试全绿才保留，token 读取量降 46% ｜ 环境：命令行 / Agent 插件</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>MiniMax 出题：金融实务终考试卷，测 Agent 能不能过资深复核</title>
-<link>https://github.com/MiniMax-AI/Finance-Last-Exam</link>
-<guid isPermaLink="false">MiniMax-AI/Finance-Last-Exam-2026-12-17</guid>
-<description>输入：让你的 Agent 做 28 道实务任务 ｜ 产出：对标从业者复核标准的评分结果 ｜ 环境：浏览器/Python（评测基准）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>学习</category>
-</item>
-<item>
-<title>LangCore Live2D 公益站历史存档（活跃开发在主仓库）</title>
-<link>https://github.com/Misakago/live2d-public-site-archive-20261214</link>
-<guid isPermaLink="false">Misakago/live2d-public-site-archive-20261214-2026-12-17</guid>
-<description>输入：打开存档的公益站地址 ｜ 产出：眨眼、转头、口型同步的 Live2D 工作台 ｜ 环境：浏览器</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>NVIDIA SoloSpec：让大模型自己给自己做投机解码加速</title>
-<link>https://github.com/NVlabs/SoloSpec</link>
-<guid isPermaLink="false">NVlabs/SoloSpec-2026-12-17</guid>
-<description>输入：加载 LoRA 草稿适配器 ｜ 产出：并行起草 + 冻结主模型验证的加速解码 ｜ 环境：Python + NVIDIA GPU（研究代码）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>MacBook 上跑的语音模型：1.1B 参数，说话像真人</title>
+<link>https://github.com/naklecha/caramel-2</link>
+<guid isPermaLink="false">naklecha/caramel-2-2026-12-18</guid>
+<description>输入：输入一句话 ｜ 产出：像真人一样念出来的语音 ｜ 环境：MacBook（Apple 芯片，消费级硬件）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>AI 模型</category>
 </item>
 <item>
-<title>NVIDIA 开源 2.6B 机器人大脑：视觉-语言-动作模型 Alpamayo 2 Edge</title>
-<link>https://github.com/NVlabs/alpamayo2-edge-robotics</link>
-<guid isPermaLink="false">NVlabs/alpamayo2-edge-robotics-2026-12-17</guid>
-<description>输入：给它室内外场景画面和导航指令 ｜ 产出：具身导航的动作决策 ｜ 环境：Python + GPU（HuggingFace 有权重）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>AI 模型</category>
-</item>
-<item>
-<title>动嘴交易：开源语音交易台，副驾先开口汇报</title>
-<link>https://github.com/RitOnchain/pitcall</link>
-<guid isPermaLink="false">RitOnchain/pitcall-2026-12-17</guid>
-<description>输入：对麦克风说「帮我看看这几只」 ｜ 产出：交易台边听边执行并语音汇报 ｜ 环境：Python 3，配语音输入</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>Claude 认证全攻略：5 场考试、10 枚徽章、30 门免费课、150+ 练习题</title>
-<link>https://github.com/RitOnchain/awesome-claude-certifications</link>
-<guid isPermaLink="false">RitOnchain/awesome-claude-certifications-2026-12-17</guid>
-<description>输入：从「Start here」进入 ｜ 产出：考试、徽章、免费课程的完整路线图 ｜ 环境：纯阅读清单，任何设备打开就行</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>GPT-6.3 Astra 玩法大全：2908 个实例带封面和复现配方</title>
+<link>https://github.com/flowith-ai/awesome-gpt-6.3-astra</link>
+<guid isPermaLink="false">flowith-ai/awesome-gpt-6.3-astra-2026-12-18</guid>
+<description>输入：按卡片挑感兴趣的 ｜ 产出：原帖、MP4 和代码/配方直达链接 ｜ 环境：纯阅读索引，任何设备打开就行</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>学习</category>
 </item>
 <item>
-<title>白嫖 Fable 5 蒸馏的免费编程模型：llama.cpp 本地跑，配 VS Code</title>
-<link>https://github.com/RitOnchain/awesome-free-fable</link>
-<guid isPermaLink="false">RitOnchain/awesome-free-fable-2026-12-17</guid>
-<description>输入：按步骤下载 GGUF 并接入编辑器 ｜ 产出：本地免费编程 AI 即开即用 ｜ 环境：本地 llama.cpp / VS Code / OpenCode</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>AI 模型</category>
-</item>
-<item>
-<title>GPT-6.3 Astra 交易资源包：37 技能、109 提示词、1100+ MCP 服务器</title>
-<link>https://github.com/RitOnchain/awesome-gpt-6.3-astra-trading</link>
-<guid isPermaLink="false">RitOnchain/awesome-gpt-6.3-astra-trading-2026-12-17</guid>
-<description>输入：挑一套 skills 装上 ｜ 产出：交易技能、提示词、MCP 全家桶就位 ｜ 环境：配 GPT-6.3 Astra / ChatGPT</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>AI Agent</category>
-</item>
-<item>
-<title>无审查 AI API 清单：1636 个去审查模型与免费入口</title>
-<link>https://github.com/RitOnchain/awesome-uncensored-ai-apis</link>
-<guid isPermaLink="false">RitOnchain/awesome-uncensored-ai-apis-2026-12-17</guid>
-<description>输入：按表格挑一个服务商 ｜ 产出：直连无审查模型的 API 入口 ｜ 环境：按清单接 API</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>VS Code 里实况转播你的编程 Agent：每次编辑即时回放</title>
+<link>https://github.com/JJordan0C/owlr-ai</link>
+<guid isPermaLink="false">JJordan0C/owlr-ai-2026-12-18</guid>
+<description>输入：让 Agent 改代码 ｜ 产出：VS Code 里逐文件实况回放，按提示词分组 ｜ 环境：VS Code + Claude Code/Codex</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>软件工具</category>
 </item>
 <item>
-<title>100 个 FAANG 高级工程师替你写代码（Claude 技能包）</title>
-<link>https://github.com/RitOnchain/100x-claude-engineer</link>
-<guid isPermaLink="false">RitOnchain/100x-claude-engineer-2026-12-17</guid>
-<description>输入：丢一个功能需求进去 ｜ 产出：百人团队规格的代码产出 ｜ 环境：Claude Code（装技能）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>AI Agent</category>
-</item>
-<item>
-<title>百度开源 Agent 迭代运行时：把多智能体流程写成图，按需加载</title>
-<link>https://github.com/baidu/assayer</link>
-<guid isPermaLink="false">baidu/assayer-2026-12-17</guid>
-<description>输入：加载一个 iter 格式的流程图 ｜ 产出：逐步执行并记录每步产出的多智能体系统 ｜ 环境：Node/TypeScript 运行时</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>AI Agent</category>
-</item>
-<item>
-<title>任意视频变 Markdown：时间戳转写 + 关键时刻 + 截图，喂给 AI</title>
-<link>https://github.com/clipy-recorder/video-to-markdown</link>
-<guid isPermaLink="false">clipy-recorder/video-to-markdown-2026-12-17</guid>
-<description>输入：给一个 YouTube 链接 ｜ 产出：带时间戳转写和截图的 Markdown 文件 ｜ 环境：命令行（YouTube/Loom/MP4）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>给 Codex 开屏幕共享：录屏加讲解，Codex 看着就能干活</title>
-<link>https://github.com/clipy-recorder/codex-screen-recorder</link>
-<guid isPermaLink="false">clipy-recorder/codex-screen-recorder-2026-12-17</guid>
-<description>输入：按下录制按钮，边点边说 ｜ 产出：Codex 拿到你说的、点的和关键时刻截图 ｜ 环境：Windows（PowerShell 一键安装）+ Codex</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>让 Claude 看视频：/watch 一个链接，回答带时间戳依据</title>
-<link>https://github.com/clipy-recorder/claude-watch-video</link>
-<guid isPermaLink="false">clipy-recorder/claude-watch-video-2026-12-17</guid>
-<description>输入：/watch 一个 YouTube 链接加你的问题 ｜ 产出：带时间戳依据的视频内容回答 ｜ 环境：Claude Code / Codex / Cursor</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>给 Claude Code 开屏幕共享：一键装录制按钮，按下就录</title>
-<link>https://github.com/clipy-recorder/claude-code-screen-recorder</link>
-<guid isPermaLink="false">clipy-recorder/claude-code-screen-recorder-2026-12-17</guid>
-<description>输入：按下录制，边点边说 ｜ 产出：Claude 拿到你说的、点的和关键时刻截图 ｜ 环境：Windows（PowerShell）+ Claude Code</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>Datawhale 开源《机器人智能体》教程：理论、仿真、真机实战（中文）</title>
-<link>https://github.com/datawhalechina/agentic-robotics</link>
-<guid isPermaLink="false">datawhalechina/agentic-robotics-2026-12-17</guid>
-<description>输入：跟做一个「红积木叠绿积木」任务 ｜ 产出：理解积木掉了怎么重抓的完整链路 ｜ 环境：Python + 仿真环境（Alpha 内测中）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>全球 AI API 网关比价榜：按价格和价值排序（USD/百万 token）</title>
+<link>https://github.com/lmdk321321/AI-API-Gateway-Rankings</link>
+<guid isPermaLink="false">lmdk321321/AI-API-Gateway-Rankings-2026-12-18</guid>
+<description>输入：打开榜单比价格 ｜ 产出：全球网关的 USD 单价一览表 ｜ 环境：纯阅读网页</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>学习</category>
 </item>
 <item>
-<title>专为 Agent 轨迹设计的 PB 级数据库：单二进制 Rust，2 万列宽表</title>
-<link>https://github.com/future-agi/trajectdb</link>
-<guid isPermaLink="false">future-agi/trajectdb-2026-12-17</guid>
-<description>输入：灌进一堆 Agent 运行轨迹 ｜ 产出：像 ClickHouse 一样灵活查询的轨迹库 ｜ 环境：单二进制部署（Rust）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
-<category>软件工具</category>
-</item>
-<item>
-<title>用 GLSL 雕出小李子：光与材质的交互研究</title>
-<link>https://github.com/gokayfem/portrait-matter</link>
-<guid isPermaLink="false">gokayfem/portrait-matter-2026-12-17</guid>
-<description>输入：在页面上拉果冻、碎大理石、碎玻璃 ｜ 产出：实时变化的材质渲染效果 ｜ 环境：浏览器（在线 demo）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>提示词工程与 Agent 开发实战指南（中英俄三语开源书）</title>
+<link>https://github.com/O2eg/prompt-and-agent-engineering</link>
+<guid isPermaLink="false">O2eg/prompt-and-agent-engineering-2026-12-18</guid>
+<description>输入：从写提示词读到引导 Agent 开发 ｜ 产出：完整的实战方法论 ｜ 环境：纯阅读，网页/电子书</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>学习</category>
 </item>
 <item>
-<title>游戏兼容层启动器的 Linux 版：自动设置、更新、带端口进度</title>
-<link>https://github.com/isaac-btw/AmericasLauncher-linux</link>
-<guid isPermaLink="false">isaac-btw/AmericasLauncher-linux-2026-12-17</guid>
-<description>输入：启动器里选 runner ｜ 产出：自动构建启动，端口进度实时可见 ｜ 环境：Linux 电脑</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>Nano Banana 3 像素角色技能：12 种风格起步，素材 CC0 免费</title>
+<link>https://github.com/cayden970207/nb3-pixel-character-craft</link>
+<guid isPermaLink="false">cayden970207/nb3-pixel-character-craft-2026-12-18</guid>
+<description>输入：「做一个等距 8 向像素角色」 ｜ 产出：可直接进游戏的像素角色素材 ｜ 环境：编程 Agent（装技能）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI Agent</category>
+</item>
+<item>
+<title>Windows 11 上的 macOS 桌面：Dock/Finder/控制中心（Rust 原生）</title>
+<link>https://github.com/renzyxreal/WacOS</link>
+<guid isPermaLink="false">renzyxreal/WacOS-2026-12-18</guid>
+<description>输入：装上 WacOS ｜ 产出：Win11 里出现 macOS 菜单栏、Dock 和 Spotlight ｜ 环境：Windows 11</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>音频界的 three.js：几行 JS 写首歌，任意 App 里播放</title>
+<link>https://github.com/DominikScholz/walzer</link>
+<guid isPermaLink="false">DominikScholz/walzer-2026-12-18</guid>
+<description>输入：写几行 JS ｜ 产出：采样乐器+录音棚效果的成品曲 ｜ 环境：浏览器编辑器 + 小体积运行时</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>用运动传感器读键盘：MacBook 打字被加速度计看得一清二楚</title>
+<link>https://github.com/ds-kimi/keytremor</link>
+<guid isPermaLink="false">ds-kimi/keytremor-2026-12-18</guid>
+<description>输入：正常打字 ｜ 产出：实时曲线标出每个按键的字母 ｜ 环境：MacBook（内置运动传感器即可）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>Muse 能力扩展器：指挥本机编程 Agent，Git 证据验收</title>
+<link>https://github.com/Aenvo/MuseLink</link>
+<guid isPermaLink="false">Aenvo/MuseLink-2026-12-18</guid>
+<description>输入：从 Muse 派任务给本机 Claude Code ｜ 产出：隔离副本执行，批准后拿 Git 证据验收 ｜ 环境：Win/Linux/macOS + Muse 官方连接器</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>K 线深度思考量化工作台：开源 4B 金融模型全家桶</title>
+<link>https://github.com/MobiusQuant/MobiusDM-Console</link>
+<guid isPermaLink="false">MobiusQuant/MobiusDM-Console-2026-12-18</guid>
+<description>输入：打开 K 线研究页 ｜ 产出：4B 量化模型的深度分析加流式 API ｜ 环境：Python + Web 前端</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>GTA VI 剧情模式免费模组菜单（ViceHook SDK 构建）</title>
+<link>https://github.com/ACDevkit/Kerosene</link>
+<guid isPermaLink="false">ACDevkit/Kerosene-2026-12-18</guid>
+<description>输入：装上最新 release ｜ 产出：剧情模式模组菜单开箱即用 ｜ 环境：GTA VI + ViceHook</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>游戏</category>
 </item>
 <item>
-<title>交互式系统设计课：拖一拖利用率，看排队怎么失控（中文）</title>
-<link>https://github.com/linjiejim/headroom</link>
-<guid isPermaLink="false">linjiejim/headroom-2026-12-17</guid>
-<description>输入：拖动利用率滑块过 80% ｜ 产出：亲眼看排队延迟怎么失控 ｜ 环境：浏览器直接学（中文，免注册）</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>给 Agent 的文档检索：97% 准确率，索引时零模型调用</title>
+<link>https://github.com/StanislavV01/pdfctx</link>
+<guid isPermaLink="false">StanislavV01/pdfctx-2026-12-18</guid>
+<description>输入：对 Agent 提一个财务文档问题 ｜ 产出：约 2 次工具调用、12K token 答对 ｜ 环境：Python（pip 装进 Agent）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>把网页版 Gemini/Claude 接进本地仓库：Remote MCP + OAuth</title>
+<link>https://github.com/mingzi206-gh/GemBridge</link>
+<guid isPermaLink="false">mingzi206-gh/GemBridge-2026-12-18</guid>
+<description>输入：网页 Gemini 里配一次 OAuth ｜ 产出：云端 AI 直接读写你的本地仓库 ｜ 环境：Python（pip 装）+ 网页版 AI</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI Agent</category>
+</item>
+<item>
+<title>开源版 Skydive：语音指挥桌面和十几种编程 Agent</title>
+<link>https://github.com/icodehq/icode-dive</link>
+<guid isPermaLink="false">icodehq/icode-dive-2026-12-18</guid>
+<description>输入：说一句话 ｜ 产出：桌面动作和编程 Agent 一起执行 ｜ 环境：Windows/macOS/Linux</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>NanoVNA 天线分析仪固件：竖着握、选频段、读一个大数字</title>
+<link>https://github.com/HamRadioDude/NanoVNA-DipStick</link>
+<guid isPermaLink="false">HamRadioDude/NanoVNA-DipStick-2026-12-18</guid>
+<description>输入：选一个频段 ｜ 产出：屏幕上一个大数字直接读 SWR ｜ 环境：NanoVNA-H4 硬件（刷固件）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>裸金属 C++/CUDA 推理引擎：Qwen4-35B 跑出 718 tok/s</title>
+<link>https://github.com/sfumato-ai/seppia</link>
+<guid isPermaLink="false">sfumato-ai/seppia-2026-12-18</guid>
+<description>输入：本地起一个对话 ｜ 产出：718 tok/s 的实时大模型输出 ｜ 环境：NVIDIA RTX + CUDA</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI 模型</category>
+</item>
+<item>
+<title>安卓原生实时 AI 变声：无需 Root，300ms 低延迟直进微信</title>
+<link>https://github.com/Taocrypt/MicMask</link>
+<guid isPermaLink="false">Taocrypt/MicMask-2026-12-18</guid>
+<description>输入：打开变声开关 ｜ 产出：QQ/微信里对方听到变声后的你 ｜ 环境：Android + Shizuku（本地 RVC 推理）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>SEO + AI 曝光监测：Cloudflare 自托管，带 MCP 服务器</title>
+<link>https://github.com/ankurmans/caldrin-search-oss</link>
+<guid isPermaLink="false">ankurmans/caldrin-search-oss-2026-12-18</guid>
+<description>输入：查一个关键词的排名 ｜ 产出：Google 排名 + 各家 AI 回答里怎么提你 ｜ 环境：自己的 Cloudflare 账号 + API keys</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>把编程 Harness 变成主动管家：记住目标主动跟进</title>
+<link>https://github.com/hi-harness/hi-harness</link>
+<guid isPermaLink="false">hi-harness/hi-harness-2026-12-18</guid>
+<description>输入：告诉它一个长期目标 ｜ 产出：对话间隙主动提醒和跟进 ｜ 环境：你已有的 Harness（Claude Code 等）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI Agent</category>
+</item>
+<item>
+<title>比特币抗量子授权方案：P2MR + ML-DSA-65（BIP 提案实现）</title>
+<link>https://github.com/zhiran233/bitcoin-quantum-resilience</link>
+<guid isPermaLink="false">zhiran233/bitcoin-quantum-resilience-2026-12-18</guid>
+<description>输入：读提案并跑验证 ｜ 产出：抗量子签名的 BTC 交易授权实现 ｜ 环境：Python（BIP 提案参考实现）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>学习</category>
 </item>
 <item>
-<title>一张产品图变 60 帧 3D 空间文字海报：RGBA 拆层零变形</title>
-<link>https://github.com/maobao-ai/banana3-3d-poster</link>
-<guid isPermaLink="false">maobao-ai/banana3-3d-poster-2026-12-17</guid>
-<description>输入：给一张静态商品图或人像 ｜ 产出：60fps 杂志级 3D 动态海报 ｜ 环境：Python + 能调 Nano Banana 3</description>
-<pubDate>Thu, 17 Dec 2026 09:06:15 GMT</pubDate>
+<title>GTA VI 存档编辑器：PS5 存档免越狱直接改</title>
+<link>https://github.com/NotHGM/save-garage</link>
+<guid isPermaLink="false">NotHGM/save-garage-2026-12-18</guid>
+<description>输入：导入你的 PS5 存档 ｜ 产出：免越狱改出 Mandy/Vicki 角色随心玩 ｜ 环境：PS5 存档 + PC 工具（Data Transfer 导出）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>游戏</category>
+</item>
+<item>
+<title>无组件目录的生成式 UI：模型按 DESIGN.md 直接搭页面</title>
+<link>https://github.com/wzc520pyfm/open-intelligent-ui</link>
+<guid isPermaLink="false">wzc520pyfm/open-intelligent-ui-2026-12-18</guid>
+<description>输入：描述想要的页面 ｜ 产出：模型基于 UI SDK 生成的成品页 ｜ 环境：编程 Agent + UI SDK</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI Agent</category>
+</item>
+<item>
+<title>视频虚拟试穿：流式高质量换装（淘宝算法团队开源）</title>
+<link>https://github.com/TaobaoTmall-AlgorithmProducts/wearact</link>
+<guid isPermaLink="false">TaobaoTmall-AlgorithmProducts/wearact-2026-12-18</guid>
+<description>输入：给一段视频和目标服装 ｜ 产出：流式试穿视频输出 ｜ 环境：Python + GPU</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI 模型</category>
+</item>
+<item>
+<title>Claude Code 插件：把代码库看成可展开的嵌套盒子</title>
+<link>https://github.com/papapitufo/atlas</link>
+<guid isPermaLink="false">papapitufo/atlas-2026-12-18</guid>
+<description>输入：在仓库里跑 /atlas ｜ 产出：按功能分组的代码盒子+变更标记 ｜ 环境：Claude Code（/atlas 即用）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI Agent</category>
+</item>
+<item>
+<title>浏览器里程序化造树：一键导出 Unity/Unreal/Godot</title>
+<link>https://github.com/SamG-Coder/ProcThreeTree</link>
+<guid isPermaLink="false">SamG-Coder/ProcThreeTree-2026-12-18</guid>
+<description>输入：调参数种一棵树 ｜ 产出：导出主流引擎可用的模型 ｜ 环境：浏览器（Open Studio 在线用）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
 <category>软件工具</category>
+</item>
+<item>
+<title>WebGL2 体积云渲染器：飞进可种子复现的云海</title>
+<link>https://github.com/lovisdotio/cloud-lab</link>
+<guid isPermaLink="false">lovisdotio/cloud-lab-2026-12-18</guid>
+<description>输入：换一个种子开一朵云 ｜ 产出：可飞越的体积云+实时光照 ｜ 环境：浏览器（WebGL2）</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>软件工具</category>
+</item>
+<item>
+<title>Meta 开源 LoopMap：前馈 Transformer 循环做运动恢复结构</title>
+<link>https://github.com/facebookresearch/loopmap</link>
+<guid isPermaLink="false">facebookresearch/loopmap-2026-12-18</guid>
+<description>输入：丢一段视频序列 ｜ 产出：相机位姿+三维结构重建 ｜ 环境：Python 环境</description>
+<pubDate>Fri, 18 Dec 2026 00:07:39 GMT</pubDate>
+<category>AI 模型</category>
 </item>
 </channel>
 </rss>
