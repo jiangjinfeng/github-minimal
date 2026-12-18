@@ -2,7 +2,7 @@
 """digest.py —— 每日精选「中心化分发」发布器。
 
 从 data.js 取当日项目，生成三样公开产物（全部落在 docs/digest/）：
-  index.html          今日精选页（覆盖写，lab-skin 浅色风格，GitHub Pages 托管）
+  index.html          今日精选页（覆盖写，lab-skin v2.2 水彩天青晴光，GitHub Pages 托管）
   YYYY-MM-DD.html     按日存档（内容同 index）
   feed.xml            RSS 2.0 订阅源
   social.md           视频号/公众号/X 文案草稿（对接已有内容管线）
@@ -25,6 +25,9 @@ CATS = {
     "app": "软件工具", "agent": "AI Agent", "model": "AI 模型",
     "os": "操作系统", "game": "游戏", "learn": "学习", "sec": "安全",
 }
+# 与 feed.html 同款线性图标（全站零 Emoji）
+STAR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
+ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 
 
 def load(path, default):
@@ -80,16 +83,19 @@ def card_html(it):
     img = f'<img src="{esc(it["img"])}" alt="{esc(it["title"])} 项目演示" loading="lazy">' if it["img"] else ""
     imgblk = f'<div class="shot">{img}</div>' if img else ""
     outblk = f'<div class="io"><span class="lab">产出</span>{esc(ex["output"])}</div>' if ex.get("output") else ""
-    return f'''<article class="card">
+    owner, _, name = it["full_name"].partition("/")
+    cat = f'<span class="pill cat">{esc(it["cat"])}</span>' if it["cat"] else ""
+    # 名称行顺序与 feed 一致：仓库名 → 金色 star 徽章 → 功能分类
+    return f'''<article class="card" data-slug="{esc(it["full_name"])}">
   <div class="row1">
-    <a class="repo" href="{esc(it["url"])}">{esc(it["full_name"])}</a>
-    <span class="pill cat">{esc(it["cat"])}</span>
-    <span class="pill star">★ {it["stars"]:,}</span>
+    <a class="repo" href="{esc(it["url"])}">{esc(owner)}/<b>{esc(name)}</b></a>
+    <span class="starbadge">{STAR}{it["stars"]:,}</span>
+    {cat}
   </div>
   <h2>{esc(it["title"])}</h2>
   {imgblk}
   {outblk}
-  <div class="meta">环境：{esc(it.get("env") or "—")} · <a href="{esc(it["url"])}">打开仓库 ↗</a></div>
+  <div class="meta">环境：{esc(it.get("env") or "—")} · <a href="{esc(it["url"])}">打开仓库{ARROW}</a></div>
 </article>'''
 
 
@@ -102,53 +108,103 @@ def page_html(today, items):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub 极简版 · 每日精选 {today}</title>
 <style>
-  :root {{ --bg:#fff; --warm:#faf8f4; --warm2:#f2eee6; --line:#eae4d9; --line2:#ece7dd;
-    --ink:#172554; --ink2:#475569; --muted:#64748b; --cobalt:#1d4ed8; --soft:#eff6ff;
-    --ease:cubic-bezier(.34,1.4,.64,1); }}
+  /* 江老师的实验室皮肤 v2.2（水彩天青晴光）· 规范见 ~/.agents/skills/lab-skin */
+  :root {{ --bg:#fff; --surface:#fff; --surface2:#e8f1ff; --surface2-hover:#dbeafe;
+    --card-shadow:0 3px 14px rgba(37,99,235,.055);
+    --line-strong:rgba(23,37,84,.15); --line:rgba(23,37,84,.13); --line-card:rgba(37,99,235,.12); --line-soft:rgba(23,37,84,.07);
+    --ink:#172554; --ink2:#475569; --muted:#64748b; --cobalt:#1d4ed8; --cobalt-soft:#eff6ff; --amber:#f59e0b;
+    --ease:cubic-bezier(.34,1.4,.64,1);
+    --fs-title:24px; --fs-head:16px; --fs-body:14px; --fs-meta:12px; --r-lg:14px; --r-md:10px; --r-pill:999px; }}
   * {{ box-sizing:border-box; margin:0; padding:0 }}
   body {{ background:var(--bg); color:var(--ink);
-    font:15px/1.7 "Yuanti SC","STYuanti","YouYuan","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
-    font-variant-numeric: tabular-nums; -webkit-font-smoothing:antialiased }}
-  .wrap {{ max-width:760px; margin:0 auto; padding:34px 22px 60px }}
-  header {{ border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:26px }}
-  h1 {{ font-size:24px; font-weight:800; letter-spacing:.3px }}
+    font:var(--fs-body)/1.7 "Yuanti SC","STYuanti","YouYuan","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased }}
+  /* 右上角极轻水彩天青光晕 */
+  body::before {{ content:""; position:fixed; top:-300px; right:-260px; z-index:-1;
+    width:820px; height:820px; border-radius:50%; pointer-events:none;
+    background: radial-gradient(closest-side, rgba(59,130,246,.085), rgba(59,130,246,0)); }}
+  .wrap {{ max-width:760px; margin:0 auto; padding:32px 22px 60px }}
+  /* 统一左对齐两栏页头：左标题+副标题+日期，右操作钮（窄屏折单行、按钮不拉宽） */
+  header {{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:start;
+    border-bottom:1.5px solid var(--line-strong); padding-bottom:18px; margin-bottom:26px }}
+  h1 {{ font-size:var(--fs-title); font-weight:800; line-height:1.22; letter-spacing:.3px }}
   h1 span {{ color:var(--cobalt) }}
-  .sub {{ color:var(--muted); font-size:13.5px; margin-top:6px }}
-  .date {{ font-size:12.5px; color:var(--muted); margin-top:14px; font-variant-numeric:tabular-nums }}
-  .card {{ background:var(--warm); border:1px solid var(--line); border-radius:14px;
-    padding:16px 18px; margin-bottom:18px }}
+  .sub {{ color:var(--ink2); font-size:var(--fs-body); font-weight:600; line-height:1.6; margin-top:8px }}
+  .date {{ font-size:var(--fs-meta); font-weight:600; color:var(--muted); margin-top:6px }}
+  .btn {{ display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 16px; border-radius:var(--r-md);
+    background:var(--surface2); color:var(--ink); font-size:var(--fs-body); font-weight:800;
+    text-decoration:none; white-space:nowrap; justify-self:start }}
+  .btn:hover {{ background:var(--surface2-hover) }}
+  .ico {{ fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }}
+  .btn .ico {{ width:15px; height:15px }}
+  /* 100% 纯白浮卡 + 轻盈蓝调空气投影 */
+  .card {{ background:var(--surface); border:1px solid var(--line-card); border-radius:var(--r-lg);
+    box-shadow:var(--card-shadow); padding:18px 20px 14px; margin-bottom:22px }}
   .row1 {{ display:flex; align-items:center; gap:10px; flex-wrap:wrap }}
-  .repo {{ font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--ink2);
-    text-decoration:none }}
+  .repo {{ font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:var(--fs-body); color:var(--ink2); text-decoration:none }}
+  .repo b {{ color:var(--ink); font-weight:600 }}
   .repo:hover {{ color:var(--cobalt) }}
-  .pill {{ font-size:11.5px; font-weight:700; padding:2px 10px; border-radius:999px }}
-  .cat {{ background:var(--soft); color:var(--cobalt) }}
-  .star {{ background:#fff; border:1px solid var(--line); color:var(--ink) }}
-  h2 {{ font-size:17.5px; font-weight:800; line-height:1.5; margin:8px 0 0 }}
-  .io {{ margin-top:10px; font-size:14px; line-height:1.7; color:var(--ink2) }}
-  .io .lab {{ font-weight:800; color:var(--cobalt); margin-right:8px; font-size:12.5px }}
-  .shot {{ margin:12px 0 2px; border-radius:10px; overflow:hidden;
-    border:1px solid var(--line); background:#fff }}
+  .starbadge {{ display:inline-flex; align-items:center; gap:5px; padding:3px 12px; border-radius:var(--r-pill);
+    background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3);
+    color:var(--ink); font-size:var(--fs-head); font-weight:800 }}
+  .starbadge svg {{ color:var(--amber) }}
+  .pill {{ font-size:var(--fs-meta); font-weight:700; padding:2px 10px; border-radius:var(--r-pill) }}
+  .cat {{ background:var(--cobalt-soft); border:1px solid #bfdbfe; color:var(--cobalt) }}
+  h2 {{ font-size:var(--fs-head); font-weight:800; line-height:1.5; margin:8px 0 0 }}
+  .shot {{ margin:14px 0 2px; border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line-card); background:var(--surface2) }}
   .shot img {{ display:block; width:100% }}
-  footer {{ margin-top:30px; padding-top:16px; border-top:1px solid var(--line);
-    font-size:12px; color:var(--muted) }}
-  footer a {{ color:var(--cobalt); text-decoration:none }}
+  .io {{ margin-top:12px; font-size:var(--fs-body); line-height:1.7; color:var(--ink2); font-weight:600 }}
+  .io .lab {{ font-weight:800; color:var(--cobalt); margin-right:8px; font-size:var(--fs-meta) }}
+  .meta {{ margin-top:12px; padding-top:10px; border-top:1px solid var(--line-soft);
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    font-size:var(--fs-meta); font-weight:600; color:var(--muted) }}
+  .meta a {{ display:inline-flex; align-items:center; gap:5px; color:var(--cobalt); font-weight:700; text-decoration:none }}
+  .meta a:hover {{ text-decoration:underline }}
+  .meta .ico {{ width:13px; height:13px }}
+  /* 5A 极简轻页脚 */
+  footer {{ margin-top:30px; padding-top:16px; border-top:1px solid var(--line); text-align:center;
+    font-size:var(--fs-meta); font-weight:600; color:var(--muted); line-height:1.8 }}
+  footer .brand {{ color:var(--ink2) }}
+  footer a {{ color:var(--cobalt); font-weight:700; text-decoration:none }}
+  footer a:hover {{ text-decoration:underline }}
+  @media (max-width:640px) {{
+    header {{ grid-template-columns:minmax(0,1fr) }}
+    .wrap {{ padding:22px 14px 48px }}
+    .card {{ padding:16px 14px 12px }}
+  }}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>GitHub 极简版 <span>· 每日精选</span></h1>
-    <div class="sub">不看代码细节，只看能力：{len(items)} 个热门好用的新项目——它解决什么问题、真实效果如何，10 秒判断要不要用。</div>
-    <div class="date">{today} · 由 AI Agent 自动整理 · <a href="{SITE}feed.xml">RSS 订阅</a></div>
+    <div>
+      <h1>GitHub 极简版 <span>· 每日精选</span></h1>
+      <div class="sub">不看代码细节，只看能力：{len(items)} 个热门好用的新项目——它解决什么问题、真实效果如何，10 秒判断要不要用。</div>
+      <div class="date">{today} · 由 AI Agent 自动整理</div>
+    </div>
+    <a class="btn" href="{SITE}feed.xml">RSS 订阅{ARROW}</a>
   </header>
 {cards}
   <footer>
-    每天一批，看过的不再推 · 生成管线与口径开源在
-    <a href="{REPO_URL}">GitHub @jiangjinfeng/github-minimal</a>
-    · 江老师的实验室 · 不讲原理，只教做事
+    <div class="brand">江老师的实验室 · 不讲原理，只教做事 · GitHub <a href="https://github.com/jiangjinfeng" target="_blank" rel="noopener">@jiangjinfeng</a></div>
+    <div>每天一批，看过的不再推 · 生成管线与口径开源在 <a href="{REPO_URL}">GitHub @jiangjinfeng/github-minimal</a></div>
   </footer>
 </div>
+<script>
+(() => {{
+  const uid = localStorage.ghminUid || (localStorage.ghminUid = crypto.randomUUID());
+  const sid = sessionStorage.ghminSid || (sessionStorage.ghminSid = crypto.randomUUID());
+  const send = o => {{ try {{ navigator.sendBeacon("/collect", new Blob([JSON.stringify({{ v: uid, s: sid, p: location.pathname, ...o }})], {{ type: "application/json" }})); }} catch {{}} }};
+  send({{ t: "pv" }});
+  const seen = new Set(JSON.parse(sessionStorage.ghminImp || "[]"));
+  const io = new IntersectionObserver(es => es.forEach(en => {{
+    if (!en.isIntersecting) return;
+    const s = en.target.dataset.slug; io.unobserve(en.target);
+    if (s && !seen.has(s)) {{ seen.add(s); sessionStorage.ghminImp = JSON.stringify([...seen]); send({{ t: "imp", card: s }}); }}
+  }}), {{ threshold: 0.5 }});
+  document.querySelectorAll(".card[data-slug]").forEach(c => io.observe(c));
+}})();
+</script>
 </body>
 </html>'''
 

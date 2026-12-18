@@ -68,16 +68,7 @@ function collect(req, res, body) {
 }
 
 // ---- 聚合 ----
-function summary(days) {
-  let lines = [];
-  if (existsSync(eventsPath)) {
-    lines = readFileSync(eventsPath, "utf-8").split("\n").filter(Boolean);
-  }
-  const cutoff = Date.now() - days * 864e5;
-  const evs = [];
-  for (const l of lines) {
-    try { const e = JSON.parse(l); if (Date.parse(e.ts) >= cutoff) evs.push(e); } catch {}
-  }
+function metricsFor(evs) {
   const byT = t => evs.filter(e => e.t === t);
   const distinct = arr => new Set(arr).size;
   const durs = byT("dur").map(e => e.d).filter(d => d > 0);
@@ -97,21 +88,13 @@ function summary(days) {
     if (e.t === "repo") cardMap[e.card].repo++;
     if (e.t === "lb") cardMap[e.card].lb++;
   }
-  // 标题对照（来自部署内的内容层）
-  let titleMap = {}, titleZh = {};
-  try {
-    const capsAll = JSON.parse(readFileSync(join(root, "capability_zh.json"), "utf-8"));
-    for (const [k, v] of Object.entries(capsAll)) {
-      titleMap[k] = v;
-      titleZh[k] = v.title || "";
-    }
-  } catch {}
-  const titleZhRepo = readFileSync(join(root, "titles_zh.json"), "utf-8");
-  try { Object.assign(titleZh, JSON.parse(titleZhRepo)); } catch {}
-  const cards = Object.values(cardMap).sort((a, b) => b.imp - a.imp)
-    .map(c => ({ ...c, title: titleZh[c.card] || c.card }));
+  const refMap = {};
+  for (const e of evs) {
+    if (e.t !== "pv") continue;
+    const src = e.r ? (new URL(e.r, "https://x").hostname) : "直接打开";
+    refMap[src] = (refMap[src] || 0) + 1;
+  }
   return {
-    days, generatedAt: new Date().toISOString(),
     pv: byT("pv").length,
     uv: distinct(byT("pv").map(e => e.v)),
     sessions: distinct(byT("pv").map(e => e.s)),
@@ -122,6 +105,48 @@ function summary(days) {
     lightboxes: byT("lb").length,
     avgDuration: durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) : 0,
     daily: Object.values(dailyMap).map(d => ({ ...d, uv: d.uv.size })).sort((a, b) => a.date.localeCompare(b.date)),
+    referrers: Object.entries(refMap).sort((a, b) => b[1] - a[1]).slice(0, 5)
+      .map(([source, count]) => ({ source, count })),
+  };
+}
+
+function summary(days) {
+  let lines = [];
+  if (existsSync(eventsPath)) {
+    lines = readFileSync(eventsPath, "utf-8").split("\n").filter(Boolean);
+  }
+  const now = Date.now();
+  const cutoff = now - days * 864e5;
+  const prevCutoff = cutoff - days * 864e5;
+  const evs = [], prevEvs = [];
+  for (const l of lines) {
+    try {
+      const e = JSON.parse(l);
+      const ts = Date.parse(e.ts);
+      if (ts >= cutoff) evs.push(e);
+      else if (ts >= prevCutoff) prevEvs.push(e);
+    } catch {}
+  }
+  // 标题对照（来自部署内的内容层）
+  let titleZh = {};
+  try { Object.assign(titleZh, JSON.parse(readFileSync(join(root, "titles_zh.json"), "utf-8"))); } catch {}
+  const cardMap = {};
+  for (const e of evs) {
+    if (!e.card) continue;
+    cardMap[e.card] ??= { card: e.card, imp: 0, copy: 0, repo: 0, lb: 0 };
+    if (e.t === "imp") cardMap[e.card].imp++;
+    if (e.t === "copy") cardMap[e.card].copy++;
+    if (e.t === "repo") cardMap[e.card].repo++;
+    if (e.t === "lb") cardMap[e.card].lb++;
+  }
+  const cards = Object.values(cardMap)
+    .map(c => ({ ...c, title: titleZh[c.card] || c.card }))
+    .sort((a, b) => (b.copy * 3 + b.imp) - (a.copy * 3 + a.imp));
+  const current = metricsFor(evs);
+  const previous = metricsFor(prevEvs);
+  return {
+    days, generatedAt: new Date().toISOString(),
+    current, previous,
     cards,
   };
 }

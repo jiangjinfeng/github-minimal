@@ -6,13 +6,16 @@
 <title>GitHub 极简版</title>
 <style>
   :root {
-    /* 江老师的实验室令牌表 v2.0（冷雪灰）· 规范见 ~/.agents/skills/lab-skin */
+    /* 江老师的实验室令牌表 v2.2（水彩天青晴光）· 规范见 ~/.agents/skills/lab-skin */
     --bg: #ffffff;
-    --surface: #f7f8fa;
-    --surface2: #eceff4;
+    --surface: #ffffff;
+    --surface2: #e8f1ff;
+    --surface2-hover: #dbeafe;
+    --side-bg: linear-gradient(180deg, #edf4ff 0%, #f7faff 100%);
+    --card-shadow: 0 3px 14px rgba(37, 99, 235, 0.055);
     --line-strong: rgba(23, 37, 84, 0.15);
     --line: rgba(23, 37, 84, 0.13);
-    --line-card: rgba(23, 37, 84, 0.09);
+    --line-card: rgba(37, 99, 235, 0.12);
     --line-soft: rgba(23, 37, 84, 0.07);
     --ink: #172554;
     --ink2: #475569;
@@ -20,9 +23,6 @@
     --cobalt: #1d4ed8;
     --cobalt-soft: #eff6ff;
     --amber: #f59e0b;
-    --txt: #172554;
-    --txt-2: #475569;
-    --txt-3: #64748b;
     --ease: cubic-bezier(0.34, 1.4, 0.64, 1);
     --fs-title: 24px;
     --fs-head: 16px;
@@ -32,77 +32,92 @@
     --r-md: 10px;
     --r-pill: 999px;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
   body {
     display: flex;
     background: var(--bg);
-    color: var(--txt);
+    color: var(--ink);
     font: var(--fs-body)/1.65 "Yuanti SC", "STYuanti", "YouYuan", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
+  button { font-family: inherit; cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
   ::selection { background: rgba(29,78,216,.14); }
 
-  /* ---- 左侧固定导航（11C 三段响应式 · 冷雪灰） ---- */
+  /* ---- 左侧固定目录（11C 三段响应式：224px / 196px / 52px 顶栏 + 抽屉） ---- */
   .side {
     flex: 0 0 224px;
     position: sticky; top: 0; height: 100vh;
-    background: var(--surface);
+    background: var(--side-bg);
     border-right: 1px solid var(--line);
     display: flex; flex-direction: column;
-    padding: 20px 16px 16px;
+    padding: 22px 14px 18px;
     overflow-y: auto;
   }
   .idcard {
-    display: flex; align-items: center; gap: 10px;
-    padding-bottom: 16px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 11px;
+    padding: 2px 6px 18px; border-bottom: 1px solid var(--line);
   }
   .avatar {
-    width: 40px; height: 40px; border-radius: 50%; flex: 0 0 auto;
+    width: 44px; height: 44px; border-radius: 50%; flex: 0 0 auto;
     border: 3px solid #ffffff;
     box-shadow: 0 0 0 1.5px #e2e8f0;
     object-fit: cover; display: block;
   }
-  .idname { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
-  .idname span { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
-  .grouplabel { margin: 18px 0 8px; font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: .5px; }
-  .l1 { display: flex; flex-direction: column; gap: 4px; }
+  .idname h1 { font-size: var(--fs-body); font-weight: 800; line-height: 1.25; color: var(--ink); white-space: nowrap; }
+  .idname span { display: block; margin-top: 2px; font-size: var(--fs-meta); font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .grouplabel { margin: 16px 0 8px; padding: 0 10px; font-size: var(--fs-meta); font-weight: 700; color: #94a3b8; letter-spacing: .3px; }
+  .l1 { display: flex; flex-direction: column; gap: 5px; }
   .l1 .chip {
-    display: block; width: 100%; text-align: left;
-    padding: 9px 14px; border-radius: var(--r-md); border: none;
-    background: transparent; color: var(--ink);
-    font-size: var(--fs-body); font-weight: 700; font-family: inherit;
-    cursor: pointer;
-    transition: all .15s var(--ease);
+    display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+    padding: 10px 12px; border-radius: var(--r-md); border: none;
+    background: transparent; color: var(--ink2);
+    font-size: var(--fs-body); font-weight: 800;
+    white-space: nowrap; user-select: none;
+    transition: background .15s var(--ease), color .15s var(--ease), box-shadow .15s var(--ease);
   }
-  .l1 .chip:hover { background: var(--surface2); }
+  .l1 .chip .ico {
+    width: 16px; height: 16px; flex: 0 0 auto;
+    fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .l1 .chip:hover { background: rgba(29,78,216,.08); color: var(--ink); }
   .l1 .chip.on {
     background: var(--cobalt); color: #fff;
     box-shadow: 0 2px 8px rgba(29,78,216,.22);
   }
   .sidefoot {
-    margin-top: auto; padding-top: 14px;
+    margin-top: auto; padding: 12px 8px 0;
     border-top: 1px solid var(--line);
-    font-size: 11px; line-height: 1.7; color: var(--muted);
+    font-size: var(--fs-meta); line-height: 1.65; font-weight: 600; color: var(--muted);
   }
-  .sidefoot span { color: var(--ink2); }
+  .sidefoot a { color: var(--cobalt); font-weight: 700; text-decoration: none; }
+  .sidefoot a:hover { text-decoration: underline; }
+  .sideclose { display: none; }
 
-  /* ---- 右侧纯白专注画布 ---- */
-  .canvas { flex: 1; min-width: 0; background: var(--bg); min-height: 100vh; }
+  /* ---- 右侧纯白画布 + 右上角极轻水彩天青光晕 ---- */
+  .canvas { flex: 1; min-width: 0; min-height: 100vh; position: relative; z-index: 0; background: var(--bg); }
+  .canvas::before {
+    content: ""; position: fixed; top: -300px; right: -260px; z-index: -1;
+    width: 820px; height: 820px; border-radius: 50%; pointer-events: none;
+    background:
+      radial-gradient(closest-side at 58% 42%, rgba(59,130,246,.085), rgba(59,130,246,0)),
+      radial-gradient(closest-side at 38% 64%, rgba(37,99,235,.045), rgba(37,99,235,0));
+  }
   .pagehead {
     max-width: 820px; margin: 0 auto;
-    padding: 26px 54px 18px;
+    padding: 22px 54px 18px;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px;
     align-items: end;
     border-bottom: 1.5px solid var(--line-strong);
   }
-  .pagehead h1 { font-size: var(--fs-title); font-weight: 800; color: var(--ink); letter-spacing: .3px; }
-  .pagehead .sub { margin-top: 6px; font-size: var(--fs-body); color: var(--ink2); }
+  .pagehead h2 { font-size: var(--fs-title); font-weight: 800; line-height: 1.22; color: var(--ink); letter-spacing: .3px; }
+  .pagehead .sub { margin-top: 8px; font-size: var(--fs-body); font-weight: 600; line-height: 1.6; color: var(--ink2); }
   .headside { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-  .feedmeta { font-size: var(--fs-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .feedmeta { font-size: var(--fs-meta); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  /* ---- 卡片流：冷雪灰分组卡 + 藏青淡墨细线（B3/8B） ---- */
+  /* ---- 卡片流：100% 纯白浮卡 + 轻盈蓝调空气投影（L3） ---- */
   main#feed {
     max-width: 820px; margin: 0 auto;
     padding: 6px 36px 40px;
@@ -111,24 +126,24 @@
     background: var(--surface);
     border: 1px solid var(--line-card);
     border-radius: var(--r-lg);
+    box-shadow: var(--card-shadow);
     overflow: hidden;
     margin-bottom: 26px;
     scroll-margin-top: 24px;
-    transition: border-color .2s var(--ease);
+    transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
     outline: none;
   }
-  .card:hover { border-color: rgba(23,37,84,.18); }
-  .card.active { border-color: rgba(29,78,216,.35); box-shadow: inset 3px 0 0 var(--cobalt); }
+  .card:hover { border-color: rgba(37,99,235,.32); box-shadow: 0 8px 22px rgba(37,99,235,.10); }
+  .card:focus-visible, .card.active { border-color: rgba(29,78,216,.5); }
+  .card.active { box-shadow: inset 3px 0 0 var(--cobalt), var(--card-shadow); }
 
   .head { padding: 16px 18px 12px; }
   .eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .repo {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 13px; color: var(--ink2);
+    font-size: var(--fs-body); color: var(--ink2);
   }
-  .repo b { color: var(--txt); font-weight: 600; }
-  .lang { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-meta); color: var(--txt-3); }
-  .lang i { width: 9px; height: 9px; border-radius: 50%; background: #888; flex: 0 0 auto; }
+  .repo b { color: var(--ink); font-weight: 600; }
   .mside {
     margin-left: auto; display: inline-flex; align-items: center; gap: 10px;
     font-size: var(--fs-meta); color: var(--ink2); font-weight: 700;
@@ -136,16 +151,16 @@
   .starbadge {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 3px 12px; border-radius: var(--r-pill);
-    background: #fff; border: 1px solid #e2e8f0;
-    color: var(--ink); font-size: 15px; font-weight: 800;
+    background: rgba(245,158,11,.10); border: 1px solid rgba(245,158,11,.30);
+    color: var(--ink); font-size: var(--fs-head); font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
   .starbadge svg { color: var(--amber); }
-  .license { padding: 1px 8px; border: 1px solid var(--line-card); border-radius: 8px; font-size: var(--fs-meta); background: #fff; }
+  .license { padding: 1px 8px; border: 1px solid var(--line-card); border-radius: 8px; font-size: var(--fs-meta); font-weight: 600; background: #fff; }
   .ctag {
     padding: 2px 10px; border-radius: var(--r-pill);
     background: var(--cobalt-soft); border: 1px solid #bfdbfe;
-    color: var(--cobalt); font-size: 11.5px; font-weight: 700;
+    color: var(--cobalt); font-size: var(--fs-meta); font-weight: 700;
   }
 
   .title { margin-top: 6px; font-size: var(--fs-head); font-weight: 800; line-height: 1.45; letter-spacing: .2px; color: var(--ink); }
@@ -157,33 +172,35 @@
     background: var(--surface2); border: 1.5px dashed rgba(23,37,84,.18);
     border-radius: var(--r-pill); font-size: var(--fs-body); font-weight: 700; color: var(--ink);
   }
-  .envbar b { color: var(--cobalt); font-size: 13px; font-weight: 800; }
+  .envbar b { color: var(--cobalt); font-size: var(--fs-meta); font-weight: 800; }
   .duo {
     display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 12px 12px; padding: 2px 16px 16px; align-items: stretch;
   }
+  .duo > .blk:only-child { grid-column: 1 / -1; }
+  /* 「例 N」角标定高（= 标签行行高），保证左右两栏标签行始终同高 */
   .extag {
-    margin-left: auto; padding: 1px 9px; border-radius: var(--r-pill);
-    background: var(--surface2); color: var(--ink2); font-size: 11px; font-weight: 700;
+    margin-left: auto; padding: 1px 9px; line-height: 16px;
+    background: #fff; border: 1px solid var(--line-card); border-radius: var(--r-pill);
+    color: var(--ink2); font-size: var(--fs-meta); font-weight: 700;
   }
   .blk {
     background: #ffffff; border: 1px solid var(--line-card); border-radius: var(--r-md);
     overflow: hidden; display: flex; flex-direction: column;
   }
   .blk-in { background: var(--surface2); }
-  .blk-out { background: var(--card); }
   .blkhead {
     display: flex; align-items: center; gap: 8px;
     padding: 9px 12px 6px;
   }
   .blkhead b { color: var(--cobalt); font-size: var(--fs-meta); font-weight: 800; }
-  .blkhead .sub { color: var(--muted); font-size: 11.5px; }
+  .blkhead .sub { color: var(--muted); font-size: var(--fs-meta); }
   .blk-in .input {
     flex: 1; display: flex; align-items: center;
     margin: 6px 10px 10px; padding: 10px 14px;
-    background: var(--ink); border-radius: 10px;
+    background: var(--ink); border-radius: var(--r-md);
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 16px; line-height: 1.75; color: #dbeafe;
+    font-size: var(--fs-head); line-height: 1.75; color: #dbeafe;
     word-break: break-word;
   }
   .blk-in .input::before { content: "❯ "; color: #93c5fd; font-weight: 700; }
@@ -197,7 +214,7 @@
   .media {
     position: relative; width: 100%; aspect-ratio: 16 / 9;
     background:
-      linear-gradient(100deg, #eef2f7 40%, #f8fafc 50%, #eef2f7 60%) #eef2f7;
+      linear-gradient(100deg, #e8f1ff 40%, #f7faff 50%, #e8f1ff 60%) #e8f1ff;
     background-size: 200% 100%;
     animation: shimmer 1.6s infinite linear;
   }
@@ -207,110 +224,155 @@
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; display: block;
   }
-  /* 无图兜底：按仓库名生成暖色渐变 + 首字母大字 */
+  /* 无图兜底：按仓库名生成水彩天青渐变 + 首字母大字 */
   .media.fallback { animation: none; display: flex; }
   .fallback .big {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
-    font-size: 72px; font-weight: 800; color: rgba(23,37,84,.14);
+    font-size: 72px; font-weight: 800; color: rgba(23,37,84,.16);
     font-family: ui-monospace, Menlo, monospace;
   }
   .fallback .tag {
     position: absolute; left: 18px; bottom: 14px;
-    font-size: 13px; color: rgba(23,37,84,.5); font-weight: 700;
+    font-size: var(--fs-meta); color: rgba(23,37,84,.5); font-weight: 700;
     font-family: ui-monospace, Menlo, monospace;
   }
-  /* 视频/嵌入播放按钮 */
+  /* 嵌入视频播放按钮：纯白浮钮 + 钴蓝柔光（9B，零黑框） */
   .playbtn {
     position: absolute; inset: 0; margin: auto; width: 64px; height: 64px;
-    border-radius: 50%; cursor: pointer;
-    background: var(--card); border: 3.5px solid var(--ink);
-    box-shadow: 0 4px 0 var(--hair);
+    border-radius: 50%; cursor: pointer; border: none;
+    background: #fff; color: var(--cobalt);
+    box-shadow: 0 2px 12px rgba(29,78,216,.30);
     display: flex; align-items: center; justify-content: center;
     transition: transform .15s var(--ease), box-shadow .15s var(--ease);
   }
-  .playbtn:hover { transform: scale(1.08); }
-  .playbtn:active { transform: scale(.96); box-shadow: 0 1px 0 var(--hair); }
+  .playbtn:hover { transform: scale(1.06); box-shadow: 0 4px 16px rgba(29,78,216,.36); }
+  .playbtn:active { transform: scale(.96); }
   .blk-out .media img { cursor: zoom-in; }
   .lightbox {
-    position: fixed; inset: 0; z-index: 30;
-    background: rgba(9,14,35,.88);
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(9,14,35,.86);
     display: none; align-items: center; justify-content: center;
     cursor: zoom-out; padding: 30px;
   }
   .lightbox.show { display: flex; }
   .lightbox img {
     max-width: 94vw; max-height: 92vh;
-    border-radius: 10px; background: #fff;
-    box-shadow: 0 10px 0 rgba(9,14,35,.35);
+    border-radius: var(--r-md); background: #fff;
+    box-shadow: 0 24px 64px rgba(9,14,35,.45);
   }
   .playbtn svg { margin-left: 4px; }
   .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-  /* ---- 元信息 + 操作 ---- */
+  /* ---- 操作行（9B 现代扁平无黑框按钮） ---- */
   .actions { display: flex; align-items: center; gap: 10px; padding: 2px 16px 16px; }
   .btn {
-    padding: 7px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
-    cursor: pointer; border: none; background: var(--warm2);
-    color: var(--ink); transition: all .15s var(--ease); font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px;
+    border-radius: var(--r-md); border: none; background: var(--surface2);
+    color: var(--ink); font-size: var(--fs-body); font-weight: 800;
+    transition: transform .15s var(--ease), background .15s var(--ease), box-shadow .15s var(--ease);
   }
-  .btn:hover { filter: brightness(1.03); transform: translateY(-1px); }
+  .btn .ico { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .btn:hover { background: var(--surface2-hover); }
   .btn:active { transform: scale(.97); }
   .btn.primary {
     background: var(--cobalt); color: #fff;
     box-shadow: 0 2px 8px rgba(29,78,216,.22);
   }
-  .btn.primary:hover { box-shadow: 0 4px 12px rgba(29,78,216,.28); }
-  .keys { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .btn.primary:hover { background: var(--cobalt); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29,78,216,.28); }
+  .btn.primary:active { transform: translateY(0); }
+  .keys { margin-left: auto; font-size: var(--fs-meta); color: var(--muted); font-weight: 600; }
   .keys kbd {
     display: inline-block; min-width: 18px; text-align: center;
     padding: 1px 5px; border: 1px solid var(--line); border-radius: 6px;
-    font-family: inherit; font-size: 11px; color: var(--ink2);
+    font-family: inherit; font-size: var(--fs-meta); color: var(--ink2);
     background: #fff; margin: 0 2px;
   }
 
-  .empty { text-align: center; color: var(--txt-3); padding: 80px 0; font-size: 14px; }
-  footer {
-    max-width: 820px; margin: 0 auto;
-    padding: 0 36px 10px; font-size: 12px; color: var(--muted);
-  }
-  .brandfoot {
+  .empty { text-align: center; color: var(--muted); padding: 80px 0; font-size: var(--fs-body); }
+  /* 5A 极简一行轻页脚 */
+  .foot {
     max-width: 820px; margin: 6px auto 0;
-    padding: 14px 36px 34px;
-    border-top: 1px solid var(--line-soft);
-    font-size: 12px; color: var(--txt-3);
+    padding: 16px 36px 34px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: var(--fs-meta); font-weight: 600; color: var(--muted); line-height: 1.8;
   }
+  .footbrand { color: var(--ink2); }
+  .footbrand a { color: var(--cobalt); font-weight: 700; text-decoration: none; }
+  .footbrand a:hover { text-decoration: underline; }
 
   .toast {
     position: fixed; left: 50%; bottom: 36px; transform: translate(-50%, 20px);
-    background: var(--card); color: var(--ink); border: 1px solid var(--line);
-    box-shadow: 0 4px 16px rgba(23,37,84,.16);
-    padding: 10px 20px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
-    opacity: 0; pointer-events: none; transition: all .25s var(--ease); z-index: 40;
+    background: #fff; color: var(--ink); border: 1px solid var(--line-card); border-radius: var(--r-md);
+    box-shadow: 0 8px 24px rgba(37,99,235,.16);
+    padding: 10px 20px; font-size: var(--fs-body); font-weight: 800;
+    opacity: 0; pointer-events: none; transition: all .25s var(--ease); z-index: 110;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---- 移动端 52px 极简顶栏 + 抽屉遮罩（桌面端隐藏） ---- */
+  .mobbar, .backdrop { display: none; }
+
   @media (max-width: 900px) {
-    body { display: block; }
-    .side {
-      position: sticky; top: 0; z-index: 10; height: auto;
-      width: auto; flex-direction: row; align-items: center;
-      padding: 10px 16px; gap: 14px; overflow: visible;
-      border-right: none; border-bottom: 1px solid var(--line);
-    }
-    .brandname { font-size: 15px; white-space: nowrap; }
-    .sidesub { display: none; }
-    .l1 { flex-direction: row; overflow-x: auto; margin: 0 0 0 auto; gap: 6px; scrollbar-width: none; }
-    .l1 .chip { white-space: nowrap; padding: 6px 12px; font-size: 13px; }
-    .sidefoot { display: none; }
-    .canvashead { padding: 14px 16px 0; }
+    .side { flex-basis: 196px; padding: 18px 12px 16px; }
+    .idcard { gap: 9px; padding: 2px 4px 14px; }
+    .avatar { width: 38px; height: 38px; }
+    .pagehead { padding: 18px 34px 16px; }
     main#feed { padding: 4px 16px 30px; }
-    .pagehead { padding: 14px 34px 14px; }
-    footer, .brandfoot { padding-left: 16px; padding-right: 16px; }
-    .keys { display: none; }
-    .title { font-size: 17px; }
+    .foot { padding-left: 16px; padding-right: 16px; }
     .duo { grid-template-columns: 1fr; }
     .mside { margin-left: 0; }
+  }
+  /* 移动端（≤680px）：顶栏只留菜单钮 + 小头像 + 页面名 + 当前分类，目录收进左侧抽屉 */
+  @media (max-width: 680px) {
+    body { display: block; }
+    .mobbar {
+      display: flex; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 50;
+      height: 52px; padding: 0 14px;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .menubtn {
+      width: 34px; height: 34px; flex: 0 0 auto;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: none; border-radius: 9px; background: var(--surface2); color: var(--ink);
+    }
+    .menubtn .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+    .mobava {
+      width: 26px; height: 26px; flex: 0 0 auto; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid #ffffff; box-shadow: 0 0 0 1px #dbeafe;
+    }
+    .mobname { font-size: var(--fs-body); font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mobmod { margin-left: auto; font-size: var(--fs-meta); font-weight: 700; color: var(--cobalt); white-space: nowrap; }
+    .backdrop {
+      display: block; position: fixed; inset: 0; z-index: 55;
+      background: rgba(15,33,77,.28); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none; transition: opacity .22s var(--ease);
+    }
+    .backdrop.show { opacity: 1; pointer-events: auto; }
+    .side {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 60;
+      width: 256px; max-width: 82vw; height: 100dvh; flex-basis: auto;
+      padding: 18px 14px 16px;
+      transform: translateX(-105%); visibility: hidden;
+      transition: transform .22s var(--ease), visibility 0s linear .22s;
+      box-shadow: 12px 0 36px rgba(15,33,77,.16);
+    }
+    .side.open { transform: none; visibility: visible; transition: transform .22s var(--ease), visibility 0s; }
+    .sideclose {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; flex: 0 0 auto; margin-left: auto;
+      border: none; border-radius: 8px; background: rgba(255,255,255,.72); color: var(--ink2);
+    }
+    /* 光晕改成跟随文档的绝对定位后会被裁在画布内，不撑宽页面 */
+    .canvas { overflow: hidden; overflow: clip; }
+    .canvas::before { position: absolute; top: -190px; right: -170px; width: 520px; height: 520px; }
+    .pagehead { grid-template-columns: minmax(0, 1fr); padding: 16px 34px 14px; }
+    .headside { align-items: flex-start; }
+    .keys { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -320,20 +382,34 @@
 </head>
 <body>
 
-<aside class="side">
+<!-- 移动端 52px 极简固定顶栏 + 抽屉遮罩 -->
+<header class="mobbar">
+  <button class="menubtn" id="menubtn" type="button" aria-label="打开分类目录" aria-expanded="false" aria-controls="side">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <img class="mobava" src="assets/brand/avatar-circle.jpg" alt="">
+  <span class="mobname">GitHub 极简版</span>
+  <span class="mobmod" id="mobmod">全部</span>
+</header>
+<div class="backdrop" id="backdrop"></div>
+
+<aside class="side" id="side">
   <div class="idcard">
-    <img class="avatar" src="assets/brand/avatar-circle.jpg" alt="GitHub 极简版">
-    <div class="idname">GitHub 极简版</div>
+    <img class="avatar" src="assets/brand/avatar-circle.jpg" alt="江老师的实验室">
+    <div class="idname"><h1>GitHub 极简版</h1><span>江老师的实验室</span></div>
+    <button class="sideclose" id="sideclose" type="button" aria-label="收起目录">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
   </div>
   <div class="grouplabel">分类</div>
-  <nav class="l1" id="chips"></nav>
-  <div class="sidefoot">江老师的实验室<br><span>不讲原理，只教做事<br>GitHub @jiangjinfeng</span></div>
+  <nav class="l1" id="chips" aria-label="功能分类"></nav>
+  <div class="sidefoot">不讲原理，只教做事<br>GitHub <a href="https://github.com/jiangjinfeng" target="_blank" rel="noopener">@jiangjinfeng</a></div>
 </aside>
 
 <div class="canvas">
   <header class="pagehead">
     <div>
-      <h1>每日精选</h1>
+      <h2>每日精选</h2>
       <div class="sub">每天一批新项目 · 看过不再推 · 10 秒看懂一个</div>
     </div>
     <div class="headside">
@@ -341,8 +417,10 @@
     </div>
   </header>
   <main id="feed"></main>
-  <footer id="foot"></footer>
-  <div class="brandfoot">江老师的实验室 · 不讲原理，只教做事 · GitHub @jiangjinfeng</div>
+  <footer class="foot">
+    <div class="footbrand">江老师的实验室 · 不讲原理，只教做事 · GitHub <a href="https://github.com/jiangjinfeng" target="_blank" rel="noopener">@jiangjinfeng</a></div>
+    <div id="foot"></div>
+  </footer>
 </div>
 <div class="lightbox" id="lightbox"><img alt="效果大图"></div>
 <div class="toast" id="toast"></div>
@@ -360,6 +438,68 @@
     os: "操作系统", game: "游戏", learn: "学习", sec: "安全",
   };
   const CAT_ORDER = ["app", "agent", "model", "os", "game", "learn", "sec"];
+  // 分类导航的 1.75px 极简线性图标（替代 Emoji）
+  const ICON = {
+    all: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+    app: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="7" cy="6.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10.2" cy="6.5" r=".9" fill="currentColor" stroke="none"/>',
+    agent: '<path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8L11 3z"/><path d="M18.5 14.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"/>',
+    model: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    os: '<rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M9 20.5h6M12 16.5v4"/>',
+    game: '<path d="M7 8h10a5 5 0 0 1 5 5v2.5a3 3 0 0 1-5.3 1.9L15 16H9l-1.7 1.4A3 3 0 0 1 2 15.5V13a5 5 0 0 1 5-5z"/><path d="M8 11.5v3M6.5 13h3"/><circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="17.75" cy="14" r="1" fill="currentColor" stroke="none"/>',
+    learn: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    sec: '<path d="M12 3l8 3v5.5c0 4.6-3.2 8.2-8 9.5-4.8-1.3-8-4.9-8-9.5V6l8-3z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  };
+
+  // ---- 访问统计（自有端点，零第三方，无 Cookie） ----
+  // 卡片是 render() 之后才生成的，所以曝光观察要等渲染完再挂
+  const observeCards = (() => {
+    const uid = localStorage.ghminUid || (localStorage.ghminUid = crypto.randomUUID());
+    const sid = sessionStorage.ghminSid || (sessionStorage.ghminSid = crypto.randomUUID());
+    const send = o => {
+      try {
+        const body = JSON.stringify({ v: uid, s: sid, p: location.pathname, ...o });
+        navigator.sendBeacon("/collect", new Blob([body], { type: "application/json" }));
+      } catch { fetch("/collect", { method: "POST", body, keepalive: true }); }
+    };
+    send({ t: "pv" });
+    let engaged = 0;
+    setInterval(() => { if (document.visibilityState === "visible") engaged++; }, 1000);
+    addEventListener("pagehide", () => send({ t: "dur", d: engaged }));
+    const seen = new Set(JSON.parse(sessionStorage.ghminImp || "[]"));
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      const slug = en.target.dataset.slug;
+      if (slug && !seen.has(slug)) { seen.add(slug); sessionStorage.ghminImp = JSON.stringify([...seen]); send({ t: "imp", card: slug }); }
+    }), { threshold: 0.5 });
+    document.addEventListener("click", e => {
+      const slug = e.target.closest(".card")?.dataset.slug; if (!slug) return;
+      if (e.target.closest(".btn.primary")) send({ t: "copy", card: slug });
+      else if (e.target.closest(".title.clickable, .btn[data-open]")) send({ t: "repo", card: slug });
+      else if (e.target.closest(".blk-out .media img")) send({ t: "lb", card: slug });
+    });
+    chipsEl.addEventListener("click", e => {
+      const chip = e.target.closest(".chip"); if (chip) send({ t: "cat", cat: chip.textContent });
+    });
+    return root => root.querySelectorAll(".card").forEach(c => io.observe(c));
+  })();
+
+  // ---- 移动端左侧抽屉：菜单钮展开；选中分类 / 点遮罩 / 点关闭 / Esc 收起 ----
+  const sideEl = document.getElementById("side");
+  const backdropEl = document.getElementById("backdrop");
+  const menuBtn = document.getElementById("menubtn");
+  function setDrawer(open) {
+    sideEl.classList.toggle("open", open);
+    backdropEl.classList.toggle("show", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+  function closeDrawer() {
+    if (!sideEl.classList.contains("open")) return;
+    setDrawer(false);
+    menuBtn.focus({ preventScroll: true });
+  }
+  menuBtn.addEventListener("click", () => setDrawer(!sideEl.classList.contains("open")));
+  document.getElementById("sideclose").addEventListener("click", closeDrawer);
+  backdropEl.addEventListener("click", closeDrawer);
 
   // ---- 小工具 ----
   const fmtStars = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
@@ -424,7 +564,7 @@
       const thumb = m.type === "youtube" ? `https://i.ytimg.com/vi/${esc(m.src)}/hqdefault.jpg` : null;
       return `<img loading="lazy" ${thumb ? `src="${thumb}"` : ""} alt="">
         <button class="playbtn" aria-label="播放演示">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#1d4ed8"><path d="M6 4l14 8-14 8z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg>
         </button>`;
     }
     // 例子还没整理的新仓库：直接放演示图（不带任何输入声明，不冒充配对产出）
@@ -435,8 +575,9 @@
   }
 
   function fallbackHTML(r) {
-    const h = hue(r.full_name);
-    return `<div class="media fallback loaded" style="background:linear-gradient(135deg,hsl(${h},50%,94%),hsl(${(h + 60) % 360},50%,90%))">
+    // 色相收在水彩天青家族（205°~245°），不再随机出彩色的暖色渐变
+    const h = 205 + hue(r.full_name) % 40;
+    return `<div class="media fallback loaded" style="background:linear-gradient(135deg,hsl(${h},85%,95%),hsl(${h + 28},75%,91%))">
       <div class="big">${esc(r.name[0].toUpperCase())}</div>
       <div class="tag">${esc(r.full_name)}</div>
     </div>`;
@@ -449,7 +590,7 @@
         ? (media.src.startsWith("BV")
           ? `https://player.bilibili.com/player.html?bvid=${media.src}&autoplay=1&mute=1&high_quality=1`
           : `https://player.bilibili.com/player.html?aid=${media.src.slice(2)}&autoplay=1&mute=1&high_quality=1`)
-      : "";
+        : "";
     const iframe = document.createElement("iframe");
     iframe.src = src;
     iframe.allow = "autoplay; encrypted-media; picture-in-picture";
@@ -496,25 +637,25 @@
             <div class="blkhead"><b>产出</b><span class="sub">实际效果（例子整理中）</span></div>
             <div class="media" data-mtype="${r.media.type}">${mediaHTML(r, null, true)}</div>
           </section>` : "");
-      return `<article class="card" tabindex="0" data-idx="${i}" data-lang="${esc(r.lang)}" data-cat="${esc((r.cap || {}).cat || "")}">
+      return `<article class="card" tabindex="0" data-idx="${i}" data-slug="${esc(r.full_name)}" data-lang="${esc(r.lang)}" data-cat="${esc((r.cap || {}).cat || "")}">
         <div class="head">
           <div class="eyebrow">
             <span class="repo">${esc(r.full_name.split("/")[0])}/<b>${esc(r.name)}</b></span>
-            <span class="starbadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>${fmtStars(r.stars)}</span>
+            <span class="starbadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>${fmtStars(r.stars)}</span>
             ${(r.cap || {}).cat ? `<span class="ctag">${esc(CATS[(r.cap || {}).cat] || (r.cap || {}).cat)}</span>` : ""}
             <span class="mside">
               ${r.license ? `<span class="license">${esc(r.license)}</span>` : ""}
               <span>${fmtAgo(r.pushed_at)}</span>
             </span>
           </div>
-          <h2 class="title ${r.url ? "clickable" : ""}" data-open="${esc(r.url)}">${esc(title)}</h2>
+          <h3 class="title ${r.url ? "clickable" : ""}" data-open="${esc(r.url)}">${esc(title)}</h3>
           ${cap.env ? `<div class="envbar"><b>环境</b><span>${esc(cap.env)}</span></div>` : ""}
         </div>
         <div class="duo">
           ${duoInner}
         </div>
         <div class="actions">
-          <button class="btn" data-open="${esc(r.url)}">打开仓库 ↗</button>
+          <button class="btn" data-open="${esc(r.url)}">打开仓库<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
           <button class="btn primary" data-copy="${i}">复制给 Agent</button>
           <span class="keys"><kbd>↵</kbd> 开仓库 <kbd>C</kbd> 复制 <kbd>J</kbd><kbd>K</kbd> 切换</span>
         </div>
@@ -568,6 +709,7 @@
     buildChips();
     updateMeta();
     trackActive();
+    observeCards(feed);
   }
 
   // ---- 筛选 ----
@@ -589,11 +731,14 @@
     const defs = [{ label: "全部", key: "all" },
       ...CAT_ORDER.filter(k => present.includes(k)).map(k => ({ label: CATS[k], key: k }))];
 
-    chipsEl.innerHTML = defs.map(d => `<button class="chip${d.key === "all" ? " on" : ""}" data-k="${esc(d.key)}">${esc(d.label)}</button>`).join("");
+    chipsEl.innerHTML = defs.map(d => `<button type="button" class="chip${d.key === "all" ? " on" : ""}" data-k="${esc(d.key)}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[d.key] || ""}</svg><span>${esc(d.label)}</span></button>`).join("");
+    const mobmod = document.getElementById("mobmod");
     chipsEl.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
       filter = chip.dataset.k === "all" ? "" : chip.dataset.k;
       chipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === chip));
+      mobmod.textContent = chip.textContent;
       applyFilter();
+      closeDrawer();
     }));
   }
 
@@ -648,6 +793,7 @@
       if (r) copy(agentCard(r));
     } else if (e.key === "Escape") {
       document.getElementById("lightbox").classList.remove("show");
+      closeDrawer();
     }
   });
 

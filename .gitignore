@@ -9,3 +9,8 @@ media_cache.json
 
 # 系统
 .DS_Store
+
+# 本地服务产物 / 访问统计原始数据 / ZCode Sites 部署 stage（不入库）
+public/
+data/
+.zcode-site/
