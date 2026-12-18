@@ -179,7 +179,7 @@
   .blkhead b { color: var(--cobalt); font-size: var(--fs-meta); font-weight: 800; }
   .blkhead .sub { color: var(--muted); font-size: 11.5px; }
   .blk-in .input {
-    flex: 1; display: flex; align-items: flex-start;
+    flex: 1; display: flex; align-items: center;
     margin: 6px 10px 10px; padding: 10px 14px;
     background: var(--ink); border-radius: 10px;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
@@ -483,8 +483,8 @@
         const outCell = `
           <section class="blk blk-out">
             <div class="blkhead"><b>产出</b><span class="sub">实际效果</span></div>
+            ${hasVisual ? `<div class="media" data-mtype="${ex.img ? "paired" : r.media.type}">${mediaHTML(r, ex.img)}</div>` : ""}
             ${ex.output ? `<div class="output">${esc(ex.output)}</div>` : ""}
-            ${hasVisual ? `<div class="media" data-mtype="${ex.img ? "paired" : r.media.type}">${mediaHTML(r, ex.img, true)}</div>` : ""}
           </section>`;
         return inCell + outCell;
       };
