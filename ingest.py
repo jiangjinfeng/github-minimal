@@ -67,7 +67,8 @@ def cache_image(url: str, full_name: str) -> str:
         try:
             subprocess.run(["sips", "-Z", "1280", "-s", "format", "jpeg",
                             path, "--out", jpg], check=True, capture_output=True)
-            os.remove(path)
+            if jpg != path:  # 源文件本身就是 .jpg 时 sips 是原地缩放，别把文件删了
+                os.remove(path)
             path = jpg
         except Exception:
             pass
